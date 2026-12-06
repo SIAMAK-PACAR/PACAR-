@@ -1,0 +1,37 @@
+# PACAR PIXEL template (Shorts, 1080x1920, 24 fps, 20-25 s, seamless loop)
+
+Look: retro pixel art with real 3D depth. Blender Workbench renders the mechanism at 270x480 (that IS the pixel grid),
+Python/PIL draws background + particles on the same grid, a fixed 46-colour palette is applied (Floyd-Steinberg),
+then 4x NEAREST upscale and the UI (Press Start 2P, ../fonts, OFL) is drawn on top.
+
+Files
+- `pixel_render.py`  bpy helpers: `setup_scene()` (Workbench, Standard view transform, transparent film, outline, cavity, shadow),
+  `mat`, `box`, `cyl`, `half_tube` (cutaway liner), `torus`, `pipe_path`, `place_between`, `make_camera`, `aim`, `proj`
+  (3D -> 270x480 pixel coords for particles/labels), `render_frame(path, set_state, t, dt, k)` (k sub-frames averaged = motion blur).
+- `pixel_compose.py` PALETTES per system (engine night-orange, parts copper/teal, suspension ice, exhaust ember, gearbox steel/gold,
+  electrical neon, body mint, tuning purple/orange), backgrounds (`bg_garage`, `bg_dusk_road`; add rainy city / test track),
+  particles (`dots`, `flow` along a projected path, `sparkle`), `build_palette` / `quantise` / `up`,
+  `UI` (card = big title in a dark box with 6 px border, `counter`, `chips`, `label` leader lines, `logo`, `small`), `gauge_lo`, `pop_scale`.
+- `scenes/m177_scene.py`, `scenes/compose_m177.py`, `scenes/audio_m177.py`: first video (AMG M177 hot-V V8, 2026-12-07). Copy these three for a new topic.
+
+Run (example)
+```
+pip install --break-system-packages bpy      # if import bpy fails
+python3 scenes/m177_scene.py stills /tmp/st              # check framing first
+python3 scenes/m177_scene.py main 0 403 /tmp/main        # split in chunks for parallel runs; writes data_main_*.json
+python3 scenes/m177_scene.py xray 0 95 /tmp/xray         # small side-view pass for the car-in-the-world scene
+python3 scenes/compose_m177.py /tmp/main /tmp/xray /tmp/comp 0,60,120   # test frames, then all (optionally a b range)
+python3 scenes/audio_m177.py /tmp/a.wav <repo root>
+ffmpeg -framerate 24 -i /tmp/comp/c%04d.png -i /tmp/a.wav -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p \
+  -af loudnorm=I=-15:TP=-1.5 -c:a aac -b:a 192k -shortest out.mp4
+```
+
+Structure that works (learned from the high-view pixel Shorts, rebuilt in PACAR's own look)
+1. Frame 1 = hook card (question + concrete number subline). 2. Slow-mo ramp backbone: SLOW-MO 1/160 -> x2 -> ... -> REAL SPEED,
+counter top-left, live value top-right (RPM / km/h / bar / A), small gauge bottom-right, sound ramps with it.
+3. One idea per card (max ~6 big words + subline) and a chip row with the active phase. 4. Camera: close cutaway -> pull out ->
+3/4 tilt -> fast push-in at the climax -> part in a car in the world (x-ray panel) with a fact line. 5. Last ~1.7 s = exactly
+frame 0 (pixel wipe in) so the Short loops. Safe area: text y 250-1500, keep the right 140 px free.
+
+Checks before publishing: look at >= 6 frames (opening, each phase, climax, car scene, loop end); first and last frame identical;
+every fixed part stays fixed; particle paths go where the real gas/oil/current goes.
