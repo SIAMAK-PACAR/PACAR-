@@ -152,3 +152,76 @@ if __name__ == "__main__":
     out, dur, bpm, key, minor, seed = sys.argv[1], float(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5] == "1", int(sys.argv[6])
     style = sys.argv[7] if len(sys.argv) > 7 else None
     write_wav(out, make_track(dur, bpm, key, minor, seed, style=style))
+
+# =====================================================================================================
+# CHIPTUNE mode (PACAR PIXEL videos): square/pulse lead, square arpeggio, triangle bass, noise drums.
+# Tempo and energy follow the slow-mo ramp: sections = [(t0, t1, bpm, level), ...], level 0..5
+#   0 = soft arpeggio only (hook + loop end, identical so the Short loops), 1 = + triangle bass + kick,
+#   2 = + noise snare, 3 = + hats + pulse lead, 4 = + 16th hats + octave arp, 5 = everything, harder.
+# hits = times of the "x2" steps: noise crash + down-sweep land there.
+#     y = make_chiptune(22.5, sections, key="D", minor=True, seed=4, hits=[6.3, 8.3])
+# Vary key, seed (motif + progression), and section bpms per video. Original, generated here, no samples.
+# =====================================================================================================
+def _pulse(f, n, sr, duty=0.5, ph=0.0):
+    t = np.arange(n) / sr; return np.where(((t * f + ph) % 1.0) < duty, 1.0, -1.0)
+def _tri(f, n, sr):
+    t = np.arange(n) / sr; x = (t * f) % 1.0; q = np.round((4 * np.abs(x - 0.5) - 1) * 7) / 7   # 4-bit stepped triangle
+    return q
+def _env(n, sr, a=0.002, d=0.08, s=0.5, r=0.03):
+    t = np.arange(n) / sr; e = np.minimum(1, t / a) * (s + (1 - s) * np.exp(-t / d))
+    rn = int(r * sr)
+    if rn and n > rn: e[-rn:] *= np.linspace(1, 0, rn)
+    return e
+def _noise8(n, rng, period=1):
+    v = rng.choice([-1.0, 1.0], size=n // period + 1); return np.repeat(v, period)[:n]
+
+def make_chiptune(dur, sections, key="D", minor=True, seed=1, hits=(), sr=48000):
+    rng = np.random.default_rng(seed); n = int(dur * sr)
+    scale = SCALE_MIN if minor else SCALE_MAJ
+    prog = (PROGS_MIN if minor else PROGS_MAJ)[seed % len(PROGS_MIN if minor else PROGS_MAJ)]
+    root = 38 + NOTES[key] if NOTES[key] <= 5 else 26 + NOTES[key]          # bass root D2-ish
+    motif = [int(v) for v in rng.choice([0, 2, 4, 4, 7, 9, 7, 2, -3, 0, 4, 2], 8)]
+    rhythm = rng.random(16) < 0.45; rhythm[0] = True
+    pent = [0, 3, 5, 7, 10] if minor else [0, 2, 4, 7, 9]
+    out = {k: np.zeros(n) for k in ("arp", "bass", "lead", "drum", "fx")}
+    def sec(t):
+        for a, b, bpm, lv in sections:
+            if a <= t < b: return bpm, lv
+        return sections[-1][2], sections[-1][3]
+    t = 0.0; st = 0
+    while t < dur:
+        bpm, lv = sec(t); s16 = 15.0 / bpm; i = int(t * sr); b16 = st % 16; bar = st // 16
+        deg = prog[bar % len(prog)]
+        chord = [scale[(deg + k) % 7] + 12 * ((deg + k) // 7) for k in (0, 2, 4)]
+        # arpeggio (always): 16ths, 12.5 % pulse, soft at level 0
+        ln = int(s16 * 0.9 * sr); note = root + 24 + chord[st % 3] + (12 if lv >= 4 and (st // 3) % 2 else 0)
+        y = _pulse(_hz(note), ln, sr, 0.125) * _env(ln, sr, d=0.05, s=0.25)
+        out["arp"][i:i + ln] += y[:max(0, min(ln, n - i))] * (0.24 if lv == 0 else 0.13)
+        if (lv >= 1 and b16 % 2 == 0) or (lv == 0 and b16 % 4 == 0):            # triangle bass 8ths (quarters at level 0)
+            ln = int(s16 * 1.8 * sr); bn = root + chord[0] + (12 if b16 in (6, 14) else 0)
+            y = _tri(_hz(bn), ln, sr) * _env(ln, sr, d=0.2, s=0.7)
+            out["bass"][i:i + ln] += y[:max(0, min(ln, n - i))] * (0.45 if lv else 0.3)
+        if lv >= 1 and (b16 in (0, 8) or (lv >= 3 and b16 in (4, 12)) or (lv >= 5 and b16 == 14)):   # kick
+            ln = int(0.12 * sr); tt = np.arange(ln) / sr
+            y = _pulse(1, ln, sr) * 0 + np.sign(np.sin(2 * np.pi * np.cumsum(160 * np.exp(-tt * 30) + 45) / sr)) * np.exp(-tt * 28)
+            out["drum"][i:i + ln] += y[:max(0, min(ln, n - i))] * 0.5
+        if lv >= 2 and b16 in (4, 12):                                          # noise snare
+            ln = int(0.12 * sr); y = _noise8(ln, rng, 3) * np.exp(-np.arange(ln) / sr * 24)
+            out["drum"][i:i + ln] += y[:max(0, min(ln, n - i))] * 0.30
+        if (lv >= 3 and b16 % 2 == 1) or (lv >= 4 and b16 % 2 == 0 and b16 not in (4, 12)):   # hats
+            ln = int(0.035 * sr); y = _noise8(ln, rng, 1) * np.exp(-np.arange(ln) / sr * 90)
+            out["drum"][i:i + ln] += y[:max(0, min(ln, n - i))] * (0.12 if b16 % 2 else 0.07)
+        if lv >= 3 and rhythm[b16]:                                             # pulse lead motif over the chord
+            m = motif[(st // 2) % 8]; pn = root + 36 + chord[0] % 12 + pent[m % 5] + 12 * (m // 5)
+            ln = int(s16 * 1.7 * sr); y = _pulse(_hz(pn), ln, sr, 0.25) * _env(ln, sr, d=0.12, s=0.5)
+            vib = 1.0
+            out["lead"][i:i + ln] += y[:max(0, min(ln, n - i))] * (0.10 if lv < 5 else 0.13)
+        t += s16; st += 1
+    for h in hits:                                                              # x2 hit: crash + down-sweep
+        i = int(h * sr); ln = int(0.5 * sr); tt = np.arange(ln) / sr
+        y = _noise8(ln, rng, 2) * np.exp(-tt * 7) * 0.35 + _pulse(1, ln, sr) * 0
+        sw = np.sign(np.sin(2 * np.pi * np.cumsum(900 * np.exp(-tt * 9) + 80) / sr)) * np.exp(-tt * 10) * 0.25
+        m = max(0, min(ln, n - i)); out["fx"][i:i + m] += (y + sw)[:m]
+    y = out["arp"] + out["bass"] + out["lead"] + out["drum"] * 0.9 + out["fx"]
+    y = _lp(y, 9000, sr, 2)                                                     # tame aliasing
+    return y / (np.abs(y).max() + 1e-9) * 0.9

@@ -13,6 +13,13 @@ Files
   particles (`dots`, `flow` along a projected path, `sparkle`), `build_palette` / `quantise` / `up`,
   `UI` (card = big title in a dark box with 6 px border, `counter`, `chips`, `label` leader lines, `logo`, `small`), `gauge_lo`, `pop_scale`.
 - `scenes/m177_scene.py`, `scenes/compose_m177.py`, `scenes/audio_m177.py`: first video (AMG M177 hot-V V8, 2026-12-07). Copy these three for a new topic.
+- `scenes/valvetrain_scene.py`, `scenes/compose_valvetrain.py`, `scenes/audio_valvetrain.py`: 2026-12-08 valves, cams + timing chain
+  (inline-4 DOHC, exact flat-tappet lift from the lobe polygon, chain on a convex hull, rear chain view). First NON-engine-sound video:
+  music = `../music/pacar_music.py make_chiptune()` (tempo/energy sections follow the slow-mo ramp, hits on each x2) + 8-bit
+  effects synced to the valve events. `pixel_compose.py` gained `bg_rainy_city`, `draw_pacar_car`, `xray_panel`.
+- Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
+  gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
+  frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins).
 
 Run (example)
 ```

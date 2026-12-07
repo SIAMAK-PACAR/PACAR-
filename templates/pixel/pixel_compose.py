@@ -233,3 +233,58 @@ def pop_scale(t, t0, dur=0.18):
     if k <= 0: return 0.0
     if k >= 1.6: return 1.0
     return min(1.08, k * 1.08) if k < 1 else 1.08 - 0.08 * (k - 1) / 0.6
+
+def bg_rainy_city(t, P, speed=60.0, seed=11, hz=300):
+    """rainy city at night: dithered sky, two parallax rows of buildings with lit windows (palette accents),
+    wet road with smeared reflections, diagonal rain streaks. hz = road top y."""
+    im = dither_grad(W, hz, (6, 8, 18), lerp(P["bg1"], (30, 30, 60), 0.5), 7)
+    full = Image.new("RGB", (W, H), (0, 0, 0)); full.paste(im, (0, 0)); im = full; d = ImageDraw.Draw(im)
+    wins = [P["acc"], P["acc2"], (255, 220, 140), (90, 110, 140)]
+    for layer, (col, hmin, hmax, sp, gap, base) in enumerate([((22, 26, 44), 90, 170, 0.15, 34, hz), ((12, 14, 26), 50, 120, 0.45, 46, hz)]):
+        k0 = int((t * speed * sp) // gap); x0 = -((t * speed * sp) % gap)
+        for i in range(-1, W // gap + 2):
+            r = random.Random(seed * 100 + layer * 1000 + k0 + i)
+            hgt = r.randint(hmin, hmax); bw = gap - r.randint(2, 8); bx = int(x0 + i * gap)
+            d.rectangle([bx, base - hgt, bx + bw, base], fill=col)
+            for wy in range(base - hgt + 6, base - 8, 7):
+                for wx in range(bx + 4, bx + bw - 3, 6):
+                    if r.random() < 0.35: d.rectangle([wx, wy, wx + 2, wy + 3], fill=wins[r.randint(0, 3)] if layer == 0 else lerp(wins[r.randint(0, 3)], col, 0.4))
+    d.rectangle([0, hz, W, H], fill=(14, 16, 24))
+    off = int(t * speed * 3) % 40
+    for x in range(-40, W + 40, 40): d.rectangle([x - off, hz + 70, x - off + 20, hz + 72], fill=(150, 150, 140))
+    rr = random.Random(int(t * 12))                                           # wet reflections (shimmer)
+    for _ in range(140):
+        x = rr.randint(0, W - 1); y = rr.randint(hz + 2, H - 1)
+        d.line([(x, y), (x, y + rr.randint(1, 4))], fill=lerp((14, 16, 24), wins[rr.randint(0, 3)], 0.35))
+    rr = random.Random(7)                                                     # rain
+    for i in range(170):
+        x0 = rr.uniform(0, W + 60); y0 = rr.uniform(0, H); v = rr.uniform(380, 520)
+        y = (y0 + t * v) % (H + 20) - 10; x = (x0 - t * v * 0.25) % (W + 60) - 30
+        d.line([(x, y), (x - 2, y + 7)], fill=(120, 140, 180) if i % 3 else (180, 200, 230))
+    return im
+
+def draw_pacar_car(d, by, t, body=(50, 54, 66), stripe=(255, 140, 20)):
+    """PACAR pixel sedan (original design), facing right; by = wheel-centre y."""
+    pts = [(14, by - 6), (20, by - 22), (70, by - 26), (98, by - 46), (160, by - 48), (196, by - 30), (250, by - 24), (258, by - 12), (256, by - 2), (14, by - 2)]
+    d.polygon([(x, y + 3) for x, y in pts], fill=(0, 0, 0)); d.polygon(pts, fill=body, outline=(8, 8, 12))
+    d.polygon([(104, by - 43), (158, by - 45), (184, by - 30), (96, by - 30)], fill=(30, 50, 80), outline=(8, 8, 12))
+    d.line([(140, by - 44), (138, by - 30)], fill=(8, 8, 12), width=2); d.line([(22, by - 16), (250, by - 16)], fill=stripe)
+    d.rectangle([248, by - 22, 256, by - 18], fill=(255, 240, 200)); d.rectangle([14, by - 22, 18, by - 16], fill=(255, 40, 40))
+    for i in range(3): d.line([(258, by - 21), (270, by - 22 - i)], fill=(255, 230, 160))
+    for wx in (60, 214):
+        d.ellipse([wx - 18, by - 18, wx + 18, by + 18], fill=(12, 12, 16)); d.ellipse([wx - 10, by - 10, wx + 10, by + 10], fill=(120, 124, 136))
+        a = t * 30
+        for k in range(5): d.line([(wx, by), (wx + 9 * math.cos(a + k * 1.256), by + 9 * math.sin(a + k * 1.256))], fill=(60, 62, 70))
+
+def xray_panel(lo, xr, px0, py_bottom, XW=92, tint=(0.25, 0.9, 0.85), frame=(80, 230, 220)):
+    """paste a tinted x-ray render (RGBA, cropped to content) into a gridded panel; returns panel centre."""
+    bb = xr.getbbox() or (0, 0, W, H); xr = xr.crop(bb)
+    sc = XW / xr.width; xr = xr.resize((XW, max(1, int(xr.height * sc))), Image.BOX)
+    a = np.asarray(xr).astype(np.float32); lum = a[..., :3].mean(-1, keepdims=True) / 255
+    tt = np.concatenate([np.clip(0.55 * a[..., :3] + 0.45 * (lum * np.array(tint) * 255 + 30), 0, 255), a[..., 3:4]], -1).astype(np.uint8)
+    xr = Image.fromarray(tt, "RGBA"); py0 = py_bottom - xr.height
+    panel = Image.new("RGBA", lo.size, (0, 0, 0, 0)); pd = ImageDraw.Draw(panel)
+    pd.rectangle([px0 - 4, py0 - 4, px0 + XW + 4, py0 + xr.height + 2], fill=(8, 24, 30, 225), outline=(*frame, 255))
+    for gx in range(px0, px0 + XW + 2, 6): pd.line([(gx, py0 - 3), (gx, py0 + xr.height + 1)], fill=(30, 90, 90, 150))
+    lo.alpha_composite(panel); lo.alpha_composite(xr, (px0, py0))
+    return (px0 + XW // 2, py0 + xr.height // 2)
