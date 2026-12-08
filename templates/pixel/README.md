@@ -17,9 +17,17 @@ Files
   (inline-4 DOHC, exact flat-tappet lift from the lobe polygon, chain on a convex hull, rear chain view). First NON-engine-sound video:
   music = `../music/pacar_music.py make_chiptune()` (tempo/energy sections follow the slow-mo ramp, hits on each x2) + 8-bit
   effects synced to the valve events. `pixel_compose.py` gained `bg_rainy_city`, `draw_pacar_car`, `xray_panel`.
+- `scenes/springshock_scene.py`, `scenes/compose_springshock.py`, `scenes/audio_springshock.py`, `scenes/qcar_sim.py`: 2026-12-09
+  spring vs shock (SUSPENSION, ice palette). Two corners side by side driven by a real quarter-car simulation (qcar_sim.py:
+  350 kg sprung, 45 kg unsprung, 24 N/mm spring, tyre can lift off; shock bump 1400 / rebound 2800 Ns/m vs spring only).
+  Vertical motion x2.5 (stated on screen). Damper cutaway with oil dots + jets through the piston holes (direction from the
+  sign of the relative speed). `pixel_compose.py` gained `bg_test_track`. In that json, key "tyre" is a projected point
+  (it shadows the sim's tyre force) - recompute forces from qcar_sim in the compose script.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
-  frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins).
+  frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
+  OVERWRITES the old json, so re-render whole chunks or delete the jsons and redo all (Workbench renders ~400 frames in ~1 min).
+  Labels that depend on fast events (wheel hop) must use a time window, not the instant state, or they flicker.
 
 Run (example)
 ```

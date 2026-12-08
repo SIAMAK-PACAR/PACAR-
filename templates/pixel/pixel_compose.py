@@ -288,3 +288,34 @@ def xray_panel(lo, xr, px0, py_bottom, XW=92, tint=(0.25, 0.9, 0.85), frame=(80,
     for gx in range(px0, px0 + XW + 2, 6): pd.line([(gx, py0 - 3), (gx, py0 + xr.height + 1)], fill=(30, 90, 90, 150))
     lo.alpha_composite(panel); lo.alpha_composite(xr, (px0, py0))
     return (px0 + XW // 2, py0 + xr.height // 2)
+
+def bg_test_track(t, P, seed=21, hz=330):
+    """test track at night: dithered sky, grandstand silhouette with seat rows, floodlight masts with glow,
+    red/white kerb along the horizon, asphalt with skid marks. hz = kerb (horizon) y."""
+    im = dither_grad(W, hz, P["bg0"], P["bg1"], 8)
+    full = Image.new("RGB", (W, H), (0, 0, 0)); full.paste(im, (0, 0)); im = full; d = ImageDraw.Draw(im)
+    rnd = random.Random(seed)
+    for i in range(40):                                                       # stars
+        d.point((rnd.randint(0, W - 1), rnd.randint(0, hz // 2)), fill=lerp(P["bg1"], (255, 255, 255), rnd.uniform(0.3, 0.8)))
+    gs = lerp(P["bg0"], (0, 0, 0), 0.35)                                      # grandstand
+    d.polygon([(0, hz - 40), (150, hz - 70), (150, hz), (0, hz)], fill=gs)
+    for k in range(1, 7):
+        y0 = hz - 40 + k * 6; y1 = hz - 70 + k * 6 + int(k * 1.0)
+        d.line([(0, y0), (150, y1 - 4)], fill=lerp(gs, P["acc"], 0.25))
+    d.rectangle([0, hz - 52, 150, hz - 48], fill=lerp(gs, P["bg1"], 0.3))
+    for mx, h in ((40, 150), (200, 170), (255, 120)):                         # floodlight masts
+        top = hz - h
+        g = 0.9 + 0.1 * math.sin(t * 1.7 + mx)
+        for r, k in ((44, 0.10), (28, 0.20), (14, 0.42)):
+            _disc_dither(im, mx, top, r, lerp(P["bg1"], P["glow"], k * g))
+        d.line([(mx, top), (mx, hz)], fill=(14, 16, 24), width=2)
+        d.rectangle([mx - 7, top - 3, mx + 7, top + 2], fill=(20, 22, 30)); d.rectangle([mx - 5, top - 1, mx + 5, top], fill=P["acc2"])
+    for x in range(0, W, 8):                                                  # kerb
+        d.rectangle([x, hz, x + 3, hz + 4], fill=(220, 50, 50)); d.rectangle([x + 4, hz, x + 7, hz + 4], fill=(235, 235, 240))
+    d.rectangle([0, hz + 5, W, H], fill=(30, 32, 40))
+    for y in range(hz + 8, H, 5): d.line([(0, y), (W, y)], fill=(36, 38, 48) if y % 10 else (26, 28, 36))
+    for i in range(4):                                                        # skid marks
+        y = hz + 30 + i * 28; x0 = rnd.randint(-40, 120)
+        d.line([(x0, y), (x0 + 140, y + 10)], fill=(18, 18, 22), width=2)
+    _disc_dither(im, 135, H - 10, 90, lerp((30, 32, 40), P["glow"], 0.12), squash=0.3)
+    return im
