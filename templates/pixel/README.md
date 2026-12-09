@@ -23,6 +23,12 @@ Files
   Vertical motion x2.5 (stated on screen). Damper cutaway with oil dots + jets through the piston holes (direction from the
   sign of the relative speed). `pixel_compose.py` gained `bg_test_track`. In that json, key "tyre" is a projected point
   (it shadows the sim's tyre force) - recompute forces from qcar_sim in the compose script.
+- `scenes/manifold_scene.py`, `scenes/compose_manifold.py`, `scenes/audio_manifold.py`: 2026-12-10 exhaust manifold (EXHAUST & FUEL,
+  ember palette). Valvetrain engine + modelled 4-into-1 manifold (flange, runners, collector, downpipe, lambda boss). Gas pulses
+  follow each cylinder's projected path (chamber -> valve gap -> port -> runner -> collector -> downpipe) only while/after its
+  exhaust valve opens, so 1-3-4-2 is visible. Manifold colour follows heat(t) (per-frame material colour; glow exaggerated, said
+  on screen). Background garage, car scene on the dusk road with an ember-tinted x-ray panel. Audio: puffs on every exhaust-valve
+  opening, heat hiss, wind.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
