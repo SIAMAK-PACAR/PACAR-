@@ -29,6 +29,13 @@ Files
   exhaust valve opens, so 1-3-4-2 is visible. Manifold colour follows heat(t) (per-frame material colour; glow exaggerated, said
   on screen). Background garage, car scene on the dusk road with an ember-tinted x-ray panel. Audio: puffs on every exhaust-valve
   opening, heat hiss, wind.
+- `scenes/clutch_scene.py`, `scenes/compose_clutch.py`, `scenes/audio_clutch.py`: 2026-12-11 clutch (GEARBOX, steel/gold palette).
+  Single dry plate, push-type diaphragm: flywheel + pressure plate + cover turn with the engine (parented to an empty), disc +
+  input shaft + gear with the gearbox; `story(t)` (shared by compose + audio) gives engine rpm, gearbox rpm, pedal, clamp;
+  rotation angles are integrated with the slow-mo rate. Fingers re-placed every frame (tips pushed toward the engine, plate
+  lifts). Compose: ENGINE/GEARBOX rpm counters (gearbox turns red while they differ), power-flow dots crank->gear only while
+  clamped, slip sparks, pedal pictogram + rpm gauge on the low-res layer, test-track bg, rainy-city car scene.
+  Lesson: small bright particles vanish in quantisation - add a swatch image of their colours to build_palette (reserves slots).
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
