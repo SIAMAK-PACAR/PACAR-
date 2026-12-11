@@ -36,6 +36,13 @@ Files
   lifts). Compose: ENGINE/GEARBOX rpm counters (gearbox turns red while they differ), power-flow dots crank->gear only while
   clamped, slip sparks, pedal pictogram + rpm gauge on the low-res layer, test-track bg, rainy-city car scene.
   Lesson: small bright particles vanish in quantisation - add a swatch image of their colours to build_palette (reserves slots).
+- `scenes/fuse_scene.py`, `scenes/compose_fuse.py`, `scenes/audio_fuse.py`: 2026-12-12 car fuse (ELECTRICAL, neon palette).
+  Whole circuit: battery + -> 10 A blade fuse (cutaway housing, blades, bridge with a split NECK that shrinks into blobs) -> wire
+  -> bulb -> body ground -> strap -> battery -. Story in REAL ms (integral of the slow-mo rate): short at 12.5 ms, 60 A = 600 %
+  (Littelfuse ATO opens <= 100 ms), melt at 87.5 ms, arc 25 ms; real-speed replay at 13.5 s. Current dots follow the lamp path
+  or the short path (cumulative phase PH scaled by rate and sqrt(I) so speed changes never jump). Wide shots put the step card
+  LOW (y=1120) and frame the circuit high. Bulb/neck glow drawn as dithered discs on the RGBA layer (`_disc_dither` must be
+  imported explicitly: `import *` skips underscore names). Car scene: dusk road + x-ray fuse box (single still).
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
