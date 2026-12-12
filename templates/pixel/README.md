@@ -43,6 +43,14 @@ Files
   or the short path (cumulative phase PH scaled by rate and sqrt(I) so speed changes never jump). Wide shots put the step card
   LOW (y=1120) and frame the circuit high. Bulb/neck glow drawn as dithered discs on the RGBA layer (`_disc_dither` must be
   imported explicitly: `import *` skips underscore names). Car scene: dusk road + x-ray fuse box (single still).
+- `scenes/latch_scene.py`, `scenes/compose_latch.py`, `scenes/audio_latch.py`: 2026-12-13 door latch (BODY, mint palette). Rotary
+  latch seen along the striker bar: fixed B-pillar + U-bolt striker, door side (empty `door`, moves by dx = XREST - xs) with
+  housing/throat, ROTOR = extruded outline (ratchet rim function `rim(phi)` + radial slot; while the striker is in the slot the
+  rotor angle is exactly atan2 to the striker), PAWL found each frame by scanning from its inner stop until the tooth clears the
+  rim (so it rides the ramps and drops behind the secondary/primary steps by itself), handle rod + sliding coupler + lock
+  actuator (locked = coupler slid past the pawl tab, rod misses). story(t) gives xs/rotor/coupler/rod/state/gap; T_CLICK1/2
+  are solved from it. Counters: GAP mm + latch state; real-speed slam with a world-fixed camera (key `follow`=0). Car scene on
+  the test track with an x-ray latch at the door seam. Facts: FMVSS 206 fully latched 11,000 N, secondary 4,500 N.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
