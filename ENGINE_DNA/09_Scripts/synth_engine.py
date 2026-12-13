@@ -30,6 +30,10 @@ ENGINES = {
     # 60-degree V12 (60 deg even firing): banks alternate
     "V12":            dict(order=[1, 7, 5, 11, 3, 9, 6, 12, 2, 8, 4, 10], banks={c: ("L" if c <= 6 else "R") for c in range(1, 13)},
                            res=[120, 250, 480, 950], bright=1.1, idle=800, red=9000),
+    # flat-six boxer (e.g. Porsche 911, firing order 1-6-2-4-3-5, 1-3 left bank, 4-6 right): even 120 deg pulses that
+    # alternate banks -> smooth, high-pitched wail
+    "BOXER_6":        dict(order=[1, 6, 2, 4, 3, 5], banks={c: ("L" if c <= 3 else "R") for c in range(1, 7)},
+                           res=[90, 190, 360, 740], bright=0.85, idle=750, red=7500),
     "BOXER_4":        dict(order=[1, 3, 2, 4], banks={1: "L", 2: "R", 3: "L", 4: "R"}, res=[75, 150, 300, 600], bright=0.5, idle=750, red=7000),
 }
 

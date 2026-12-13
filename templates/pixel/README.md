@@ -51,6 +51,15 @@ Files
   actuator (locked = coupler slid past the pawl tab, rod misses). story(t) gives xs/rotor/coupler/rod/state/gap; T_CLICK1/2
   are solved from it. Counters: GAP mm + latch state; real-speed slam with a world-fixed camera (key `follow`=0). Car scene on
   the test track with an x-ray latch at the door seam. Facts: FMVSS 206 fully latched 11,000 N, secondary 4,500 N.
+- `scenes/flat6_scene.py`, `scenes/compose_flat6.py`, `scenes/audio_flat6.py`: 2026-12-14 Porsche 911 (992) 3.0 twin-turbo
+  flat-six (ENGINE, night-orange). Horizontal cylinders (bank L = +Y, R = -Y), each opposed pair on its own pins 180 deg apart,
+  pairs 0/120/240 -> opposite pistons move out together; firing order 1-6-2-4-3-5 asserted from the geometry (F per cylinder
+  = F0 + 240k, +360 for bank R). Whole crank is parented to one empty (simpler than per-web posing). Intake on top, exhaust
+  underneath -> log -> one turbo per bank at the rear, intercoolers above the engine. Flywheel omitted so the front view shows
+  the crank. Close view uses camera roll +90 (cylinder vertical, head on top). Wide shots (t >= 8.3) put the card at the TOP
+  (y=350), chips at 600 and the x2 pop at 1330. Car scene: original rear-engined PACAR coupe in the rainy city, x-ray panel
+  above the engine behind the rear axle. synth_engine.py gained BOXER_6. Audio fix: the real-speed section is the reference
+  level and the slow-mo thumps (only < 500 deg/s) are scaled to 0.55 of it, so the roar at FLOOR IT is not quieter than slow-mo.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
