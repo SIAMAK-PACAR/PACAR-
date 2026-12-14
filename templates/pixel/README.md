@@ -60,6 +60,14 @@ Files
   (y=350), chips at 600 and the x2 pop at 1330. Car scene: original rear-engined PACAR coupe in the rainy city, x-ray panel
   above the engine behind the rear axle. synth_engine.py gained BOXER_6. Audio fix: the real-speed section is the reference
   level and the slow-mo thumps (only < 500 deg/s) are scaled to 0.55 of it, so the roar at FLOOR IT is not quieter than slow-mo.
+- `scenes/piston_scene.py`, `scenes/compose_piston.py`, `scenes/audio_piston.py`: 2026-12-15 piston, rings + con rod (ENGINE PARTS,
+  copper/teal). Single cylinder, EA888-class numbers (bore 82.5, stroke 92.8, rod 144): exact slider-crank, piston = half solids
+  + half tubes (crown, lands, groove roots, skirt) parented to one empty, rings = half tubes in the grooves (top, 2nd, 3-piece oil
+  ring: 2 rails + expander), crank (pin + far web/counterweight from a convex hull + journal) parented to an empty turning about X,
+  rod parts parented to an empty at the crank pin aimed at the wrist pin. Ring close-up: camera straight at the cut face tracking
+  the ring pack (an oblique close view was unreadable). Close views put the card LOW (y=1080) so the chamber stays visible; wide
+  views card at 400 + chips at 600. Counter = live piston m/s (visual rate) while slow, PEAK m/s once blurred. Lesson: at 1/4 and
+  faster the mechanism is a blur - use that card for a fact that needs no detail (here ~2,500 g at TDC, 6000 rpm).
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
