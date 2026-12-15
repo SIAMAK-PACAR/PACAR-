@@ -68,6 +68,15 @@ Files
   the ring pack (an oblique close view was unreadable). Close views put the card LOW (y=1080) so the chamber stays visible; wide
   views card at 400 + chips at 600. Counter = live piston m/s (visual rate) while slow, PEAK m/s once blurred. Lesson: at 1/4 and
   faster the mechanism is a blur - use that card for a fact that needs no detail (here ~2,500 g at TDC, 6000 rpm).
+- `scenes/strut_scene.py`, `scenes/compose_strut.py`, `scenes/audio_strut.py`: 2026-12-16 MacPherson strut (SUSPENSION, ice palette).
+  Front-left corner, body-fixed frame (road moves by -zs), real travel from qcar_sim (30 km/h, 70 mm x 1.5 m hump; set Q.V/HB/LB
+  before Q.sim - a sharp 0.5 m bump throws the wheel off the road). Exact kinematics: lower arm on a Y-parallel pivot, knuckle +
+  damper tube + wheel = one rigid body (empty KN, matrix_world set each frame); for each arm angle the knuckle angle is solved so
+  the damper axis passes through the top mount; travel -> arm angle by brentq. Steering = rigid rotation about the steering
+  axis T -> ball joint, tie-rod length kept (rack end slides). Spring/rod/seats placed along the current damper axis.
+  Real-speed section REPLAYS the bump from tau=-0.05. Lessons: a pure front view of a wheel is a grey slab and unreadable in
+  9:16 - use a 3/4 view from outboard for wheel/arm shots; oil dots only in front views (in 3/4 the tube is behind the tyre);
+  leader lines must not cross a card (drop the label instead).
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
