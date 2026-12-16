@@ -77,6 +77,15 @@ Files
   Real-speed section REPLAYS the bump from tau=-0.05. Lessons: a pure front view of a wheel is a grey slab and unreadable in
   9:16 - use a 3/4 view from outboard for wheel/arm shots; oil dots only in front views (in 3/4 the tube is behind the tyre);
   leader lines must not cross a card (drop the label instead).
+- `scenes/cat_scene.py`, `scenes/compose_cat.py`, `scenes/audio_cat.py`: 2026-12-17 catalytic converter (EXHAUST & FUEL, ember).
+  Static model (only the camera moves): vertical close-coupled cat built from half shells of revolution (`half_revolve`,
+  back half y >= 0) + a dark inner liner so the inside reads as inside, honeycomb = thin plates x = k*pitch (edge-on) and
+  y = j*pitch, cut on y = 0 so the first channel row is open; lambda sensors before/after. NEW: the scene stores the camera
+  per frame (`Mi`, `th`) and compose projects thousands of particles itself with numpy (`project`), so no per-particle json.
+  Gas on a volume coordinate (ds/dz = open area / brick open area): same mass flow is fast in the pipes, slow in the brick;
+  each pollutant converts at its own depth (colour change + sparkle), HC also spawns a water dot. Gas layer is composited
+  AFTER quantise (bright species colours survive) and the gauge is drawn on that layer so dots never cover it.
+  Close views of the brick at camera distance ~3 (6 channels across) read far better than ~1.75 (grey slabs).
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
