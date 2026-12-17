@@ -86,6 +86,16 @@ Files
   each pollutant converts at its own depth (colour change + sparkle), HC also spawns a water dot. Gas layer is composited
   AFTER quantise (bright species colours survive) and the gauge is drawn on that layer so dots never cover it.
   Close views of the brick at camera distance ~3 (6 channels across) read far better than ~1.75 (grey slabs).
+- `scenes/dsg_scene.py`, `scenes/compose_dsg.py`, `scenes/audio_dsg.py`: 2026-12-18 dual-clutch gearbox (GEARBOX, steel/gold).
+  Side-by-side dry double clutch (DQ200-style): engine-driven centre plate + two pressure plates (parented to ENG, slide in X),
+  clutch 1 disc -> SOLID inner shaft (3rd, 1st pinions), clutch 2 disc -> HOLLOW outer shaft (2nd, 4th). Real spur gears from
+  `gear_mesh()` (trapezoid teeth, module 0.1, centre distance 2.6; pinion teeth centred at -90 deg, driven gear offset by half a
+  pitch, driven angle = -pinion angle * Np/Nd -> exact mesh). Driven gears always turn with their pinion; sleeves turn with the
+  output shaft and slide onto dog rings (`sleeve_x`). story(t): output rpm ramps, c1/c2 crossfade on each swap, shaft speeds
+  tied to the engaged gear with synchro ramps while a sleeve crosses neutral; angles integrated once into a table (fast).
+  Compose: particles (power flow per clutch: gold odd / blue even, outlined 2x2 dots) are drawn on a separate RGBA layer and
+  composited AFTER quantise (no palette swatch needed), C1/C2 clamp bars under the counters, garage bg, dusk-road car scene.
+  Lesson: pressure plates face the camera in 3/4 views and hide the discs - use near edge-on views (small X offset) for clutches.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
