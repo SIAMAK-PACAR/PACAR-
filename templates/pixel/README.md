@@ -96,6 +96,16 @@ Files
   Compose: particles (power flow per clutch: gold odd / blue even, outlined 2x2 dots) are drawn on a separate RGBA layer and
   composited AFTER quantise (no palette swatch needed), C1/C2 clamp bars under the counters, garage bg, dusk-road car scene.
   Lesson: pressure plates face the camera in 3/4 views and hide the discs - use near edge-on views (small X offset) for clutches.
+- `scenes/relay_scene.py`, `scenes/compose_relay.py`, `scenes/audio_relay.py`: 2026-12-19 car relay (ELECTRICAL, neon palette).
+  ISO mini changeover relay, cover off: coil (85/86) on an iron core, L-shaped yoke, hinged armature (parented to an empty at
+  the hinge) held up by a return spring, moving contact between 87a (rest, above) and 87 (pulled in, below), copper strap 30 ->
+  hinge. Datasheet-class numbers (TE V23136): ~114 ohm coil -> ~0.1 A, operate ~8.5 ms, release ~4 ms; load = 20 A radiator fan.
+  story(t): switch events in REAL ms (ON 2, OFF 29, ON 130; replay ON 13.9 s / OFF 15.7 s), armature pos, coil current
+  (L/R 3 ms), contact NO/NC, load current, fan rpm + angle integrated once in real ms (spin-up tau 350 ms, coast 1500 ms).
+  Compose: control current (magenta, thin), load current (cyan, thick), magnetic-circuit dots (yellow, close views), contact
+  sparkle, dithered blur disc for the fast fan; all on an RGBA layer AFTER quantise. Audio events are read from story()
+  (ignore the hard cut at 13.5 s, it is not a switch event). Lesson: a cut into a replay makes state "jump" - filter those
+  instants out of event detection; counters (top-right) occupy y 250-370, so cards start at y 400.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
