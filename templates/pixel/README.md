@@ -106,6 +106,16 @@ Files
   sparkle, dithered blur disc for the fast fan; all on an RGBA layer AFTER quantise. Audio events are read from story()
   (ignore the hard cut at 13.5 s, it is not a switch event). Lesson: a cut into a replay makes state "jump" - filter those
   instants out of event detection; counters (top-right) occupy y 250-370, so cards start at y 400.
+- `scenes/valve_scene.py`, `scenes/compose_valve.py`, `scenes/audio_valve.py`, `scenes/valve_story.py`: 2026-12-20 active exhaust
+  valve (TUNING TRUTH, purple/orange). Vertical rear muffler cut open: straight tube S (perforated in the middle chamber, butterfly
+  flap below the can on a Y shaft, electric actuator behind the pipe) + return tube R (mouth in the top chamber, perforated in the
+  packed resonator). valve_story.py is shared by compose + audio: rate, rpm, load, real time, gas flow coordinate G, inline-4
+  pulse times (2 per rev), flap(t). Compose: gas particles on two routes (route fixed at birth by the flap state, chambers slow
+  the gas), pressure-wave FRONTS at the speed of sound (500 m/s) whose strength follows the route (dies on the long way,
+  survives the shortcut), sound rings at each tailpipe sized by loudness; at 1/10 and faster the wave strength becomes a glow.
+  Audio: synthetic INLINE_4 pulses on the same times, low-passed + quieter while shut, bright when open, actuator whir + clunk.
+  Lesson: a flap is unreadable in a steep 3/4 view (face-on disc either way) - use a near-front view where shut = flat ellipse,
+  open = thin vertical sliver; streak length must be capped (close cameras make 1/40 gas look like rain).
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
