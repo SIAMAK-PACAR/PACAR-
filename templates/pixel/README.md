@@ -116,6 +116,14 @@ Files
   Audio: synthetic INLINE_4 pulses on the same times, low-passed + quieter while shut, bright when open, actuator whir + clunk.
   Lesson: a flap is unreadable in a steep 3/4 view (face-on disc either way) - use a near-front view where shut = flat ellipse,
   open = thin vertical sliver; streak length must be capped (close cameras make 1/40 gas look like rain).
+- `scenes/k20c1_scene.py`, `scenes/compose_k20c1.py`, `scenes/audio_k20c1.py`: 2026-12-21 Honda Civic Type R K20C1 2.0 turbo
+  inline-4 (ENGINE, night-orange). Vertical cylinders (bore 86 / stroke 85.9), flat-plane crank (pins 1+4 at 0, 2+3 at 180),
+  firing order 1-3-4-2 asserted; exhaust ports merge inside the head into ONE outlet -> single turbo (Honda: no separate
+  manifold); boost -> intercooler -> plenum on the intake side. Close views look along the crank (-X) with no roll; from 8.3 s
+  the block liners are hidden (`hide_render`) so the 3/4 views show all four pistons. Firing-order call-outs: the cylinder
+  number pops above each crown when it fires (1/40 section). Car scene: original PACAR hot hatch on the dusk road (hz=262,
+  by=340 keeps the car above the logo line), x-ray = end view of the sideways engine over the front axle.
+  Audio = audio_flat6 with INLINE_4, single exhaust centred.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
