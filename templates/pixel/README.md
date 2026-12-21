@@ -124,6 +124,12 @@ Files
   number pops above each crown when it fires (1/40 section). Car scene: original PACAR hot hatch on the dusk road (hz=262,
   by=340 keeps the car above the logo line), x-ray = end view of the sideways engine over the front axle.
   Audio = audio_flat6 with INLINE_4, single exhaust centred.
+- `scenes/crank_scene.py`, `scenes/compose_crank.py`, `scenes/audio_crank.py`: 2026-12-22 crankshaft + counterweights (ENGINE PARTS,
+  copper/teal). Whole inline-4 crank in one model: close view (t < CUT1) hides cylinder 1's front web/nose and all other throws,
+  wide views hide liner/head; counterweights hidden + bearing caps red in the "NO WEIGHTS?" step. crank_scene is import-safe
+  (geometry only built when run as a script), so compose + audio share rate/crank/pull_kg. Force arrows + oil on an RGBA layer
+  AFTER quantise. Camera scale: px per unit = 1000 / distance, crank centre y = 240 + target_z * scale; cards at y=332 + chips 520
+  leave the lower 2/3 free for the crank. A colour that appears in one section only (red caps) needs a palette swatch.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
