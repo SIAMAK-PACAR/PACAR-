@@ -1,0 +1,8 @@
+models/
+__pycache__/
+*.wav
+*.mp4
+!videos/*.mp4
+page.html
+pass-*
+sheet.jpg
