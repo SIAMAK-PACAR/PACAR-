@@ -130,6 +130,15 @@ Files
   (geometry only built when run as a script), so compose + audio share rate/crank/pull_kg. Force arrows + oil on an RGBA layer
   AFTER quantise. Camera scale: px per unit = 1000 / distance, crank centre y = 240 + target_z * scale; cards at y=332 + chips 520
   leave the lower 2/3 free for the crank. A colour that appears in one section only (red caps) needs a palette swatch.
+- `scenes/wishbone_scene.py`, `scenes/compose_wishbone.py`, `scenes/audio_wishbone.py`: 2026-12-23 double wishbone (SUSPENSION, ice).
+  Exact planar four-bar in the front view: long lower arm (A -> B, 460 mm), short upper arm (E -> C, 229 mm, inclined slightly UP
+  toward the wheel), knuckle = rigid B-C; C from circle intersection, travel -> arm angle by brentq. Gives -1.5 deg camber at +40 mm
+  (sign check: E above C gave POSITIVE camber gain - the upper arm must rise toward the wheel). Coilover from the lower arm (62 %)
+  to the tower through the upper wishbone fork. Bump = qcar_sim 80 mm x 1.5 m at 30 km/h; corner = 3 deg body roll (road tilted
+  about the centreline in the body frame, outer wheel +40 mm -> tyre tilts 1.5 deg vs road instead of 3). Compose overlays
+  (after quantise): ball-joint arcs (11 dots, 2x2 + outline), tyre line vs vertical / road normal, steering axis through both
+  ball joints. Garage bg, rainy-city car scene with a 3/4 x-ray. Lesson: in front views keep the tyre's outer face left of
+  lo x 230 (camera target ~0.6 units outboard of the knuckle), or camber lines land in the YouTube-button zone.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
