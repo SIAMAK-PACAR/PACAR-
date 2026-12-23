@@ -139,6 +139,14 @@ Files
   (after quantise): ball-joint arcs (11 dots, 2x2 + outline), tyre line vs vertical / road normal, steering axis through both
   ball joints. Garage bg, rainy-city car scene with a 3/4 x-ray. Lesson: in front views keep the tyre's outer face left of
   lo x 230 (camera target ~0.6 units outboard of the knuckle), or camber lines land in the YouTube-button zone.
+- `scenes/lambda_story.py`, `scenes/lambda_scene.py`, `scenes/compose_lambda.py`, `scenes/audio_lambda.py`: 2026-12-24 lambda sensor
+  (EXHAUST & FUEL, ember). Heated zirconia thimble sensor in the top of a SHORT cut-open pipe (XP 3.6, so wide shots show the
+  pipe ends and it reads as a pipe, not a floor); the pipe wall gets a hole under the boss (`pipe_part`, else its cut edge
+  crosses the sensor). lambda_story: real time tau = integral of the rate; lean until 0.127 s, then rich/lean every 0.22 s (ECU
+  loop), voltage first-order 0.1 <-> 0.85 V, FLOOR IT = open loop rich. The step boundaries land on the story switches, so
+  the slow-mo labels stay honest. Particles: main flow (composition by parcel time tau - x/v), calm gas inside the slotted
+  tube, reference air in the thimble, ions across the wall cut faces (count ~ voltage, simplified), +/- marks on the
+  electrodes. Close views at distance ~9.6 (tube ~55 % width) fit between a 1-line card (y=400) and chips at 1276 + legend 1352.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
