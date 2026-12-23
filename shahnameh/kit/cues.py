@@ -10,4 +10,9 @@ for l,c in zip(L,CP):
             p=np.arange(int((a-.4)*100),int((a+.4)*100));t=(p[np.argmin(e[p]+.02*abs(p/100-a))]+2)/100
         row.append([round(float(t),2),q]);a+=n/sum(w)*(l['end']-l['start'])
     out.append(row)
+# optional cues_fix.json {"line":{"chunk":seconds since that line starts}} for places where the snap is wrong
+import os
+if os.path.exists('cues_fix.json'):
+    for i,m in json.load(open('cues_fix.json')).items():
+        for j,v in m.items(): out[int(i)][int(j)][0]=round(L[int(i)]['start']+v,2)
 json.dump(out,open('build/cues.json','w'),ensure_ascii=False)

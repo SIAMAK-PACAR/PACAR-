@@ -11,3 +11,10 @@ function dish(k){if(k==0){el(-26,-34,28,38,-.1,C.white,5);el(26,-34,28,38,.1,C.w
  if(k==2){poly([[-90,-6],[-96,-70,-30,-74],[0,-100,40,-76],[96,-70,90,-6]],'#a8482f',6);poly([[60,-70],[110,-120],[124,-106],[84,-52]],C.white,5);for(let i=0;i<4;i++)ci(-54+i*34,-26,10,i%2?C.green:C.red,4)}
  poly([[-130,-8],[130,-8],[100,26,0,28],[-100,26,-130,-8]],C.gold,7);line([[-96,8],[96,8]],C.gold2,5)}
 function boy(x,y,s,on,t,i){g.save();g.globalAlpha=1;P({x,y,s,f:1,t:t+i,robe:on?[C.red,C.green,C.turq,C.gold2][i%4]:'#59506e',robe2:on?null:'#59506e',skin:on?C.skin:'#8c83a3',hair:on?'#2a1c17':'#3b3352',cuff:on?C.gold:'#7a7094',belt:on?C.gold:'#7a7094',trim:on?C.gold:'#7a7094',shoe:on?C.gold2:'#4a4262',hat:'cap',hc:on?C.cream:'#6b618a',sleep:!on,h1:[34,-200],h2:[-36,-200]});g.restore()}
+
+/* Sam: green robe, steel helmet with red+white plume. young: dark beard; old:1 = white hair and beard */
+const SM=(o={})=>Object.assign({robe:'#2c6a48',robe2:'#37805a',pat:'star',hair:o.old?'#e9e4dc':'#3a2a22',beard:o.old?'#e9e4dc':'#3a2a22',brow:o.old?'#a9a29a':'#3a2a22',bl:o.old?46:14,hat:'khud',belt:C.red,trim:C.gold,cape:'#8d2531'},o);
+/* Zal: always long white hair and white brows. wild:1 = orange feather coat from the nest, otherwise lapis hero robe */
+const ZL=(o={})=>Object.assign({robe:o.wild?'#b8602a':C.lapis,robe2:o.wild?'#c9732f':'#2d62bd',pat:o.wild?'star':'dot',pc:C.gold,hair:'#f6f3ec',brow:'#cfc9bf',lh:46,hat:null,belt:o.wild?C.turq2:C.red,trim:C.gold,cuff:o.wild?C.red:C.gold,shoe:o.wild?'#8a4a2a':C.gold2,cape:o.wild?null:C.red},o);
+/* the nurse in Sam's house */
+const DY=o=>Object.assign({robe:'#a8456b',robe2:'#bd5a80',pat:'dot',pc:C.cream,hair:'#4a2e20',hat:'scarf',hc:'#3d8fb8',belt:C.turq2,hem:74},o);
