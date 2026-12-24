@@ -1,7 +1,7 @@
 {"_note":"status: todo | ready (video pushed) | queued:YYYY-MM-DD. Order may be split into more parts if a story needs it.",
 "episodes":[
-{"n":1,"story":"ضحاک و کاوه‌ی آهنگر","status":"ready"},
-{"n":2,"story":"زال و سیمرغ","status":"ready"},
+{"n":1,"story":"ضحاک و کاوه‌ی آهنگر","status":"queued:2026-12-24"},
+{"n":2,"story":"زال و سیمرغ","status":"queued:2026-12-25"},
 {"n":3,"story":"زال و رودابه","status":"todo"},
 {"n":4,"story":"تولد رستم","status":"todo"},
 {"n":5,"story":"رستم و رخش","status":"todo"},
