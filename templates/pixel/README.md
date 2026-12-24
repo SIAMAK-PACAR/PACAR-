@@ -147,6 +147,14 @@ Files
   the slow-mo labels stay honest. Particles: main flow (composition by parcel time tau - x/v), calm gas inside the slotted
   tube, reference air in the thimble, ions across the wall cut faces (count ~ voltage, simplified), +/- marks on the
   electrodes. Close views at distance ~9.6 (tube ~55 % width) fit between a 1-line card (y=400) and chips at 1276 + legend 1352.
+- `scenes/tc_scene.py`, `scenes/compose_tc.py`, `scenes/audio_tc.py`: 2026-12-25 torque converter (GEARBOX, steel/gold). Whole
+  converter as half bodies of revolution about X (`revolve` = closed (x, r) polygon over 0..pi, capped on the cut plane; `shell`
+  = polyline + normal offset). Blades are FULL rings of flat plates clipped by a Boolean DIFFERENCE with a hidden cutter box
+  (y < 0), so they turn through the cut correctly; joined parts that rotate need their transform baked (origin on the axis).
+  Impeller (blue, engine) / turbine (gold) / stator (teal, one-way clutch) / lock-up piston + lining (colour follows the clamp).
+  story(): Ni/Nt keyed in video seconds (launch shortened, said on screen), stator held until SR 0.88 (t_free), torque ratio
+  2.0 - SR/0.88, oil circulation C ~ slip (0 when locked). Oil: 900 particles on the torus loop (phi) + theta integrated per
+  frame with the speed of the element they are in; only theta within 0.3 rad of the cut plane is drawn. Car scene: test track.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
