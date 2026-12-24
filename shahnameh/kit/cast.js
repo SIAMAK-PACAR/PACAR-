@@ -18,3 +18,11 @@ const SM=(o={})=>Object.assign({robe:'#2c6a48',robe2:'#37805a',pat:'star',hair:o
 const ZL=(o={})=>Object.assign({robe:o.wild?'#b8602a':C.lapis,robe2:o.wild?'#c9732f':'#2d62bd',pat:o.wild?'star':'dot',pc:C.gold,hair:'#f6f3ec',brow:'#cfc9bf',lh:46,hat:null,belt:o.wild?C.turq2:C.red,trim:C.gold,cuff:o.wild?C.red:C.gold,shoe:o.wild?'#8a4a2a':C.gold2,cape:o.wild?null:C.red},o);
 /* the nurse in Sam's house */
 const DY=o=>Object.assign({robe:'#a8456b',robe2:'#bd5a80',pat:'dot',pc:C.cream,hair:'#4a2e20',hat:'scarf',hc:'#3d8fb8',belt:C.turq2,hem:74},o);
+/* Rudabeh: dark pink robe, gold band, very long black hair */
+const RU=(o={})=>Object.assign({robe:'#a02c5a',robe2:'#b83a6c',pat:'dot',pc:C.cream,hair:'#1b1420',hat:'band',hc:C.gold,belt:C.turq2,hem:74,lh:130,ear:1},o);
+/* Sindokht, her mother, queen of Kabul: violet robe, gold scarf */
+const SD=(o={})=>Object.assign({robe:'#59408c',robe2:'#6d50a6',pat:'star',pc:C.cream,hair:'#4a2e20',hat:'scarf',hc:'#e0a63a',belt:C.red,hem:76},o);
+/* Mehrab, king of Kabul: orange robe, green turban with jewel */
+const MH=(o={})=>Object.assign({robe:'#c0632c',robe2:'#d3763a',pat:'dot',pc:C.cream,hair:'#241a20',beard:'#241a20',bl:10,hat:'turban',hc:'#3b8f74',belt:C.gold,cape:'#6d2f3a'},o);
+/* Manuchehr, king of Iran: turquoise robe, crown, brown beard */
+const MN=(o={})=>Object.assign({robe:C.turq2,robe2:C.turq,pat:'star',hair:'#5a3a22',beard:'#5a3a22',bl:30,hat:'crown',belt:C.gold,trim:C.gold,cape:C.lapis},o);
