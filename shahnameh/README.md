@@ -14,4 +14,4 @@ Folders: `kit/` shared engine, `eps/epNN/` one episode, `videos/epNN.mp4` finish
 ## Style
 Flat 2D, thick dark outlines, Persian arches, lapis/turquoise/gold. Every scene has its own action, not just people standing. Violence stays symbolic: no blood, no gore. Original designs only. Music is always our own.
 ## Publishing
-Make scenario 10236263 runs once a day about 19:32 Stockholm. After the CryptoAI upload it reads `queue/<today>.json` = {"video_url","title","description"} from this branch and uploads that file to the Shahnameh channel. No file for the day = nothing is posted.
+Make scenario 10405083 "Shahnameh → YouTube (daily)" runs every day at 19:30 Stockholm. It reads `queue/<today>.json` = {"video_url","title","description"} from this branch, checks that the connected channel is @iranhistooriii, and uploads the Short. No file for the day = nothing is posted. Never run it by hand while today's queue file exists and the episode is already out: it would post twice.
