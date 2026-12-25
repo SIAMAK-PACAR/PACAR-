@@ -26,3 +26,7 @@ const SD=(o={})=>Object.assign({robe:'#59408c',robe2:'#6d50a6',pat:'star',pc:C.c
 const MH=(o={})=>Object.assign({robe:'#c0632c',robe2:'#d3763a',pat:'dot',pc:C.cream,hair:'#241a20',beard:'#241a20',bl:10,hat:'turban',hc:'#3b8f74',belt:C.gold,cape:'#6d2f3a'},o);
 /* Manuchehr, king of Iran: turquoise robe, crown, brown beard */
 const MN=(o={})=>Object.assign({robe:C.turq2,robe2:C.turq,pat:'star',hair:'#5a3a22',beard:'#5a3a22',bl:30,hat:'crown',belt:C.gold,trim:C.gold,cape:C.lapis},o);
+/* Rostam: amber tiger-striped coat, turquoise belt. kid:1 = no beard, turquoise headband, before he gets the leopard helmet */
+const RS=(o={})=>Object.assign({robe:'#d98a2b',robe2:'#e59a3a',pat:'tiger',pc:'#5a2c12',hair:'#3a1f14',beard:o.kid?null:'#3a1f14',bl:18,hat:o.kid?'band':'leo',hc:o.kid?C.turq2:null,belt:C.turq2,trim:C.turq2,cuff:C.gold,cape:o.kid?null:C.turq2},o);
+/* baby Rostam: dark hair, amber blanket */
+const RB4=(o={})=>Object.assign({hair:'#3a1f14',blanket:'#d98a2b'},o);
