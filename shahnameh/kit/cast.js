@@ -30,3 +30,11 @@ const MN=(o={})=>Object.assign({robe:C.turq2,robe2:C.turq,pat:'star',hair:'#5a3a
 const RS=(o={})=>Object.assign({robe:'#d98a2b',robe2:'#e59a3a',pat:'tiger',pc:'#5a2c12',hair:'#3a1f14',beard:o.kid?null:'#3a1f14',bl:18,hat:o.kid?'band':'leo',hc:o.kid?C.turq2:null,belt:C.turq2,trim:C.turq2,cuff:C.gold,cape:o.kid?null:C.turq2},o);
 /* baby Rostam: dark hair, amber blanket */
 const RB4=(o={})=>Object.assign({hair:'#3a1f14',blanket:'#d98a2b'},o);
+/* Rakhsh, Rostam's horse, for horse(): saffron coat with rose-red flowers, dark rose mane. bare:0 = saddled (turquoise cloth) */
+const RX=(o={})=>Object.assign({col:'#f4c04f',dk:'#c98f2c',mane:'#8e1f3c',spots:1,bare:1,ey:'calm',cloth:C.turq2},o);
+/* his mother, a pale grey mare */
+const MD=(o={})=>Object.assign({col:'#c3c6d6',dk:'#8589a3',mane:'#3f3f5e',bare:1,ey:'angry'},o);
+/* the old herdsman: brown felt coat, cream cap, grey beard */
+const CH=(o={})=>Object.assign({robe:'#7d5a3a',robe2:'#93703f',pat:'stripe',pc:'#c9a468',skin:C.skin2,hair:'#b9b3ab',beard:'#b9b3ab',brow:'#8f8980',bl:22,hat:'cap',hc:C.cream,belt:RED,trim:C.cream,cuff:C.cream,shoe:C.brown2},o);
+/* Kay Kavus, king of Iran after Kay Qobad: wine robe, gold cape, crown, short black beard */
+const KK=(o={})=>Object.assign({robe:'#7d2340',robe2:'#97304f',pat:'star',hair:'#1b1626',beard:'#1b1626',bl:4,hat:'crown',belt:C.turq,trim:C.gold,cape:'#c98522'},o);

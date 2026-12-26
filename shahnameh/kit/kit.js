@@ -118,16 +118,24 @@ function heart(x,y,s,col=C.red){at(x,y,s,0,()=>poly([[0,34],[-60,-10,-34,-36],[-
 function feather(x,y,s,r,o={}){at(x,y,s,r,()=>{if(o.glow){g.save();for(let i=3;i>0;i--){g.globalAlpha=.16*o.glow;el(0,-160,50+i*38,130+i*36,0,'#ffe58a',0)}g.restore()}
  poly([[0,20],[-70,-110,-30,-250],[-10,-300,22,-312],[66,-220,44,-120],[30,-50,0,20]],C.gold,7);poly([[0,-30],[-44,-130,-14,-232],[2,-262,18,-270],[46,-200,30,-120],[20,-70,0,-30]],'#e2702c',4);
  el(10,-196,20,34,.08,C.turq,5);el(11,-196,9,17,.08,C.lapis2,0);line([[0,70],[-4,-60,16,-290]],OUT,7);line([[0,66],[-4,-60,14,-270]],C.cream,3);for(const d of[-1,1])for(let i=0;i<3;i++)line([[0,-40-i*34],[d*22,-62-i*36]],OUT,3)})}
-/* horse, feet at 0, facing right, back about -262 */
-function horse(x,y,s,t,o={}){const c=o.col||'#8a5230',c2=o.mane||'#2a1c17',r=o.run||0;at(x,y+(r?-Math.abs(sin(t*r))*16*s:0),[s*(o.f||1),s],r?sin(t*r)*.035:0,()=>{
+/* horse, feet at 0, facing right, back about -262.
+ since ep05: bare:1 no saddle/bridle; spots 0..1 (Rakhsh, use cast RX()); rear 0..1 stands on hind legs; press 0..1 legs slide out, belly on the ground;
+ ey 'wide'|'angry'|'calm'|'shut'; rope:1 lasso round the neck; dk far-leg colour; rider = P() options without x,y (drawn seated, with a leg) */
+function horse(x,y,s,t,o={}){const c=o.col||'#8a5230',c2=o.mane||'#2a1c17',r=o.run||0,R=o.rear||0,pz=o.press||0;at(x,y+(r?-Math.abs(sin(t*r))*16*s:0),[s*(o.f||1),s],r?sin(t*r)*.035:0,()=>{
+ if(R){g.translate(-130,0);g.rotate(-R*.62);g.translate(130,0)}if(pz)g.translate(0,128*pz);
  poly([[-186,-236],[-262,-250-sin(t*5)*14,-300-sin(t*4)*10,-130],[-268,-150,-236,-110],[-236,-190,-176,-196]],c2,6);
- const leg=(hx,hy,ph,dk)=>{const a=r?sin(t*r+ph)*.62:0,b=r?Math.max(0,cos(t*r+ph))*1.05:0;const kx=hx+sin(a)*100,ky=hy+cos(a)*100,fx=kx+sin(a-b)*92,fy=ky+cos(a-b)*92;line([[hx,hy],[kx,ky],[fx,fy]],OUT,41);line([[hx,hy],[kx,ky],[fx,fy]],dk?'#5f3820':c,29);at(fx,fy,1,-(a-b),()=>poly([[-18,-6],[16,-6],[24,16],[-20,16]],OUT,4))};
+ const leg=(hx,hy,ph,dk)=>{let a=r?sin(t*r+ph)*.62:0,b=r?Math.max(0,cos(t*r+ph))*1.05:0;if(R&&hx>0){a=lerp(a,(dk?1.15:1.5)+sin(t*9+ph)*.18,R);b=lerp(b,1.9+sin(t*9+ph)*.2,R)}if(pz){a=lerp(a,(hx>0?1:-1)*(dk?1.32:1.2),pz);b*=1-pz}const kx=hx+sin(a)*100,ky=hy+cos(a)*100,fx=kx+sin(a-b)*92,fy=ky+cos(a-b)*92;line([[hx,hy],[kx,ky],[fx,fy]],OUT,41);line([[hx,hy],[kx,ky],[fx,fy]],dk?(o.dk||'#5f3820'):c,29);at(fx,fy,1,-(a-b),()=>poly([[-18,-6],[16,-6],[24,16],[-20,16]],OUT,4))};
  if(o.dark!==0){leg(-120,-200,2.6,1);leg(112,-200,.6,1)}
- poly([[-190,-190],[-200,-258,-130,-264],[-40,-240,70,-262],[120,-300,150,-384],[172,-400,196,-396],[196,-432],[216,-404],[262,-366,284,-318],[290,-292,262,-286],[226,-292,206,-318],[194,-240,160,-190],[120,-140,20,-150],[-100,-140,-190,-190]],c,7);
+ const B=[[-190,-190],[-200,-258,-130,-264],[-40,-240,70,-262],[120,-300,150,-384],[172,-400,196,-396],[196,-432],[216,-404],[262,-366,284,-318],[290,-292,262,-286],[226,-292,206,-318],[194,-240,160,-190],[120,-140,20,-150],[-100,-140,-190,-190]];poly(B,c,7);
+ if(o.spots){g.save();poly(B,null,0);g.clip();const S=[[-160,-222],[-118,-240],[-140,-186],[-92,-200],[-62,-232],[-40,-184],[-14,-216],[16,-178],[34,-236],[62,-200],[92,-246],[106,-196],[134,-226],[126,-290],[164,-266],[150,-330],[186,-306],[178,-354],[214,-352],[238,-326],[-104,-162],[-6,-160],[80,-164],[-178,-200],[146,-184]];S.forEach((q,i)=>{const k=back(cl(o.spots*S.length-i));if(k>0)at(q[0],q[1],k*(i>16&&i<20?.62:.95),i*1.7,()=>{for(let j=0;j<4;j++)el(cos(j*PI/2)*8,sin(j*PI/2)*8,9,7.5,j*PI/2,'#cf3350',0);ci(0,0,4.5,'#8e1f3c',0)})});g.restore();poly(B,null,7)}
  poly([[188,-424],[136,-420,112,-342],[90,-290,58,-262],[104,-262,126,-296],[150,-350,170,-388],[186,-396,200,-392]],c2,6);
- leg(-140,-196,0);leg(130,-196,3.4);
- ci(226,-362,7,OUT,0);ci(272,-308,4,OUT,0);line([[262,-292],[246,-300]],OUT,4);line([[212,-396],[236,-330],[268,-326]],C.gold,7);line([[238,-330],[150,-290,60,-300]],C.red2,6);
- poly([[-90,-256],[0,-240,72,-262],[84,-180],[0,-160,-96,-180]],o.cloth||C.red,6);line([[-92,-194],[0,-174,80,-194]],C.gold,8)})}
+ leg(-140,-196,0);leg(130,-196,3.4);if(o.spots>=1)for(const q of[[-140,-176],[126,-176]])at(q[0],q[1],.8,q[0],()=>{if(!r&&!R&&!pz){for(let j=0;j<4;j++)el(cos(j*PI/2)*8,sin(j*PI/2)*8,9,7.5,j*PI/2,'#cf3350',0);ci(0,0,4.5,'#8e1f3c',0)}});
+ if(o.ey&&o.ey!='shut'&&(o.ey!='calm'||t%3.1>.14)){el(224,-362,14,13,0,C.white,4);ci(o.ey=='wide'?226:228,-361,o.ey=='wide'?5:7,OUT,0);if(o.ey=='angry')line([[206,-380],[240,-370]],OUT,8);if(o.ey=='wide')line([[208,-388],[224,-394,240,-384]],OUT,5)}else if(o.ey)line([[212,-362],[226,-354,238,-362]],OUT,6);else ci(226,-362,7,OUT,0);
+ ci(272,-308,4,OUT,0);if(o.smile)line([[266,-292],[244,-288,234,-306]],OUT,5);else line([[262,-292],[246,-300]],OUT,4);if(o.neigh)poly([[270,-290],[262,-262-o.neigh*8],[238,-272],[242,-298]],'#7c2b2b',5);
+ if(!o.bare){line([[212,-396],[236,-330],[268,-326]],C.gold,7);line([[238,-330],[150,-290,60,-300]],C.red2,6);
+ poly([[-90,-256],[0,-240,72,-262],[84,-180],[0,-160,-96,-180]],o.cloth||C.red,6);line([[-92,-194],[0,-174,80,-194]],C.gold,8)}
+ if(o.rope){line([[108,-326],[160,-250,206,-300]],OUT,19);line([[108,-326],[160,-250,206,-300]],C.sand,10);ci(196,-282,11,C.sand,5)}
+ if(o.rider){const q=o.rider,z=q.s||1;g.save();g.beginPath();g.rect(-900,-1500,1800,1500-228);g.clip();P(Object.assign({x:-8,y:-252+192*z},q));g.restore();const w=54*z,L=[[-14,-236],[74,-222,60,-160],[54,-120,30,-92]];line(L,OUT,w+11);line(L,q.robe,w);g.save();g.lineCap='butt';for(const e of[[46,-206],[58,-164],[44,-122]])line([[e[0]-16*z,e[1]-3],[e[0]+16*z,e[1]+3]],q.pc||C.gold,7);g.restore();poly([[8,-100],[48,-94],[84,-74],[80,-60],[4,-60]],q.shoe||C.gold2,6)}})}
 /* big nest: draw nestB, then who sits inside, then nestF. rim centre at 0,0; about 620 wide */
 function nestB(x,y,s){at(x,y,s,0,()=>{el(0,0,300,62,0,'#4a2c1c',8)})}
 function nestF(x,y,s){at(x,y,s,0,()=>{poly([[-310,-6],[-160,62,0,62],[160,62,310,-6],[290,120,150,164],[0,184,-150,164],[-290,120,-310,-6]],C.brown,8);for(let i=0;i<34;i++){const a=(rnd(i)-.5)*560,b=rnd(i+40),yy=60+b*78-Math.abs(a)*.14;line([[a-54,yy+(rnd(i+9)-.5)*46],[a,yy-8,a+54,yy+(rnd(i+3)-.5)*46]],['#a8692f','#54301f','#c98b4a'][i%3],8)}for(const d of[-1,1])for(let i=0;i<3;i++)line([[d*(270-i*50),30+i*24],[d*(345-i*26),-26+i*46]],i%2?'#a8692f':'#54301f',10)})}
@@ -202,3 +210,17 @@ function balance(x,y,a,L,R){line([[x,y],[x,y+560]],OUT,38);line([[x,y],[x,y+560]
 function jug(c=C.turq){poly([[-24,0],[-46,-40,-16,-66],[-20,-88],[20,-88],[16,-66],[46,-40,24,0]],c,5);el(0,-88,20,7,0,C.white,4);line([[-30,-34],[30,-34]],C.cream,5)}
 /* a nurse/doctor bowl etc: small stack of n plates, base at x,y */
 function plates(x,y,n,s=1){at(x,y,s,0,()=>{for(let i=0;i<n;i++)el((rnd(i+3)-.5)*9,-i*13,62,14,0,i%2?C.cream:C.turq,5)})}
+
+/* ---- added for episode 5 ---- */
+/* rope along points (quadratic) */
+function rope(p,w=10){line(p,OUT,w+9);line(p,C.sand,w)}
+/* lasso loop, centre x,y */
+function loop(x,y,a,b,r=0,w=10){for(const q of[[OUT,w+9],[C.sand,w]]){g.beginPath();g.ellipse(x,y,a,b,r,0,7);g.strokeStyle=q[0];g.lineWidth=q[1];g.stroke()}}
+/* shepherd's crook, hand at 0,0 */
+function crook(){const p=[[0,215],[0,-190],[0,-262,46,-252],[74,-236,56,-204]];line(p,OUT,23);line(p,C.brown,12)}
+/* lute (barbat), sound hole at 0,0, neck to upper left; r = rotation */
+function lute(r=0){at(0,0,1,r,()=>{rr(-150,-13,110,26,5,C.brown2,6);poly([[-160,-16],[-196,-46],[-180,-58],[-140,-18]],C.brown2,5);poly([[-60,-12],[-10,-74,58,-56],[104,-30,104,0],[104,30,58,56],[-10,74,-60,12]],'#c98544',7);ci(18,0,20,C.brown2,5);star4(18,0,12,C.gold);for(const y of[-6,0,6])line([[-150,y],[74,y]],C.cream,2.5);line([[74,-18],[74,18]],C.brown2,8)})}
+/* musical note */
+function note(x,y,s,col=C.gold,r=0){at(x,y,s,r,()=>{line([[14,-4],[14,-70]],OUT,15);line([[14,-70],[44,-58,40,-28]],OUT,15);el(0,0,20,15,-.35,col,6);line([[14,-6],[14,-70]],col,6);line([[14,-70],[42,-58,40,-30]],col,6)})}
+/* a rose, about 90 wide */
+function rose(x,y,s,r=0){at(x,y,s,r,()=>{for(let i=0;i<6;i++)at(0,0,1,i*PI/3,()=>el(0,-26,24,22,0,'#cf3350',5));ci(0,0,24,'#e0506a',5);line([[-10,4],[0,-16,12,0],[2,14,-4,2]],'#8e1f3c',5)})}
