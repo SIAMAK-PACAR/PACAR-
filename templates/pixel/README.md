@@ -180,5 +180,17 @@ counter top-left, live value top-right (RPM / km/h / bar / A), small gauge botto
 3/4 tilt -> fast push-in at the climax -> part in a car in the world (x-ray panel) with a fact line. 5. Last ~1.7 s = exactly
 frame 0 (pixel wipe in) so the Short loops. Safe area: text y 250-1500, keep the right 140 px free.
 
+Motion rules (Siamak, 2026-12-27; from the Motionmaxxing and Animation Principles skills). Curves are in `motion.py`.
+They apply to cards, counters, labels, particles' accents and the camera. The MECHANISM keeps its exact kinematics: no squash,
+no overshoot, no easing on real parts, and fixed parts never move. The pixel look, slow-mo ramp and loop above stay as they are.
+- Arrive with `land`, leave with `leave`, never linear. Card in about 10 frames (24 fps), out about 8. Camera moves use `glide`.
+- Before the push-in at the climax use `wind_up` (camera drifts back a touch first). `settle` once per video, on the climax card.
+- Groups (chips, labels) start 2 frames apart with `stagger`; never everything at once.
+- One thing to look at per moment: when a card lands, nothing else enters for 6 frames.
+- Hold about 0.6 s of calm before REAL SPEED so the roar or the hit feels bigger; keep particles alive, so no frame is dead.
+- Cut while things are moving, not after they stop. Show the thing first, then name it with the card.
+- Text stays long enough to read: about 0.3 s per word, at least 1 s.
+- Do not ease the last 1.7 s into something new: the loop end must still equal frame 0.
+
 Checks before publishing: look at >= 6 frames (opening, each phase, climax, car scene, loop end); first and last frame identical;
 every fixed part stays fixed; particle paths go where the real gas/oil/current goes.
