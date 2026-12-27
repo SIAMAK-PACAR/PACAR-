@@ -38,3 +38,20 @@ const MD=(o={})=>Object.assign({col:'#c3c6d6',dk:'#8589a3',mane:'#3f3f5e',bare:1
 const CH=(o={})=>Object.assign({robe:'#7d5a3a',robe2:'#93703f',pat:'stripe',pc:'#c9a468',skin:C.skin2,hair:'#b9b3ab',beard:'#b9b3ab',brow:'#8f8980',bl:22,hat:'cap',hc:C.cream,belt:RED,trim:C.cream,cuff:C.cream,shoe:C.brown2},o);
 /* Kay Kavus, king of Iran after Kay Qobad: wine robe, gold cape, crown, short black beard */
 const KK=(o={})=>Object.assign({robe:'#7d2340',robe2:'#97304f',pat:'star',hair:'#1b1626',beard:'#1b1626',bl:4,hat:'crown',belt:C.turq,trim:C.gold,cape:'#c98522'},o);
+/* the disguised minstrel: green robe, gold turban, lute; draws himself at x,y. o.play:0 = not playing */
+const MSo=(o={})=>Object.assign({robe:'#2f7a55',robe2:'#3b8f66',pat:'dot',hair:'#1b1626',hat:'turban',hc:'#e0a63a',belt:RED},o);
+function minstrel(x,y,s,t,o={}){const hy=-246+(o.play===0?0:sin(t*14)*10),f=o.f||1;P(MSo(Object.assign({x,y,s,t,h1:[70,hy],h2:[-64,-262]},o)));at(x,y,[s*f,s],0,()=>{const q=o.walk!=null?-Math.abs(cos(o.walk))*8:0;at(20,-257+q,.76,-.12,()=>lute(0));arm(6,-306+q,[70,hy+q],'#3b8f66',1,C.gold,C.skin)})}
+/* demons: DV(i) = ordinary demons in 5 colours (0 = the minstrel without disguise); WD = the White Div: white fur, night-dark face, white mane */
+const DVC=[['#5f8a4a','#86ad66','#5f8a4a','#2b3a26','#a8456b'],['#7a5aa0','#9d80c0','#7a5aa0','#2f1f48','#c98544'],['#a8543a','#cb7a5a','#a8543a','#3f1c1a','#3b5f8a'],['#4a7a94','#74a3b8','#4a7a94','#1b2f44','#b8602a'],['#8a7a3a','#b3a35c','#8a7a3a','#3a3018','#6b2f7a']];
+const DV=(i,o={})=>{const q=DVC[i%5];return Object.assign({col:q[0],belly:q[1],face:q[2],mane:q[3],kilt:q[4]},o)};
+const WD=(o={})=>Object.assign({col:'#ece9f2',belly:'#ffffff',face:'#2c2546',mane:'#f8f6fb',horn:'#e0a63a',kilt:'#8e1f3c',eye:'#ff9a3c',nose:'#463a68',lip:'#f8f6fb',brow:'#ffffff',fur:'#a7a0bd',cuff:C.gold},o);
+/* king of Mazandaran: dark green robe, horned silver crown, pale violet skin */
+const SMZ=(o={})=>Object.assign({robe:'#25524d',robe2:'#31695f',pat:'star',pc:'#8fd0b0',skin:'#c3b2d6',hair:'#2a1f3a',beard:'#2a1f3a',bl:24,hat:'horn',belt:'#8f97b3',trim:'#8fd0b0',cuff:'#8f97b3',cape:'#3a2a55'},o);
+/* Iranian heroes: Tus (gold helmet, blue), Gudarz (old, white beard, brown-red), Giv (steel helmet, turquoise) */
+const TOS=(o={})=>Object.assign({robe:'#2f4f9a',robe2:'#3d62b5',pat:'star',hair:'#3a2a22',beard:'#3a2a22',bl:6,hat:'helmet',belt:C.red,trim:C.gold,cape:'#c98522'},o);
+const GDZ=(o={})=>Object.assign({robe:'#8a3f2c',robe2:'#a24e38',pat:'dot',hair:'#e9e4dc',beard:'#e9e4dc',brow:'#a9a29a',bl:40,hat:'turban',hc:C.cream,belt:C.gold,trim:C.gold,cape:'#3b3b5e'},o);
+const GIV=(o={})=>Object.assign({robe:C.turq2,robe2:C.turq,pat:'stripe',pc:C.cream,hair:'#241a20',beard:'#241a20',hat:'helmet',hc:'#b9c4d6',belt:C.gold2,trim:C.cream,cape:C.red2},o);
+/* Jamshid (a statue in ep06): cream robe, sun halo, crown */
+const JM=(o={})=>Object.assign({robe:'#e6d3a0',robe2:'#f0dfb0',pat:'star',hair:'#6b4a2a',beard:'#6b4a2a',bl:20,hat:'crown',halo:'#ffd96b',belt:C.turq,cape:'#d98a2b'},o);
+/* Iranian soldiers */
+const IR=(i,o={})=>Object.assign({robe:['#3b5f8a','#9e3a2f','#2f7a72'][i%3],robe2:['#4870a0','#b54a3c','#3a908a'][i%3],pat:'stripe',pc:C.cream,hair:'#2a1c17',beard:i%2?'#2a1c17':null,hat:'helmet',hc:i%2?'#b9c4d6':C.gold,belt:C.gold2,trim:C.gold},o);
