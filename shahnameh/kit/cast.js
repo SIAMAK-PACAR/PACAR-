@@ -55,3 +55,5 @@ const GIV=(o={})=>Object.assign({robe:C.turq2,robe2:C.turq,pat:'stripe',pc:C.cre
 const JM=(o={})=>Object.assign({robe:'#e6d3a0',robe2:'#f0dfb0',pat:'star',hair:'#6b4a2a',beard:'#6b4a2a',bl:20,hat:'crown',halo:'#ffd96b',belt:C.turq,cape:'#d98a2b'},o);
 /* Iranian soldiers */
 const IR=(i,o={})=>Object.assign({robe:['#3b5f8a','#9e3a2f','#2f7a72'][i%3],robe2:['#4870a0','#b54a3c','#3a908a'][i%3],pat:'stripe',pc:C.cream,hair:'#2a1c17',beard:i%2?'#2a1c17':null,hat:'helmet',hc:i%2?'#b9c4d6':C.gold,belt:C.gold2,trim:C.gold},o);
+/* the witch of the fourth labour: young = emerald robe, dark red hair, gold band; old:1 = hag */
+const JD=(o={})=>Object.assign(o.old?{robe:'#2b4a44',robe2:'#35584f',pat:'dot',pc:'#7be0a0',skin:'#6a6480',hair:'#cfd0da',brow:'#cfd0da',lh:60,hag:1,angry:1,belt:'#3f3a52',trim:'#7be0a0',cuff:'#3f3a52',shoe:'#3f3a52',hem:74}:{robe:'#1f8a6a',robe2:'#2aa07c',pat:'dot',pc:C.gold,hair:'#5c1a28',hat:'band',hc:C.gold,belt:C.red,hem:74,lh:110,ear:1},o);
