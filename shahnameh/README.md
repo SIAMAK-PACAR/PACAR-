@@ -15,3 +15,13 @@ Folders: `kit/` shared engine, `eps/epNN/` one episode, `videos/epNN.mp4` finish
 Flat 2D, thick dark outlines, Persian arches, lapis/turquoise/gold. Every scene has its own action, not just people standing. Violence stays symbolic: no blood, no gore. Original designs only. Music is always our own.
 ## Publishing
 Make scenario 10405083 "Shahnameh → YouTube (daily)" runs every day at 19:30 Stockholm. It reads `queue/<today>.json` = {"video_url","title","description"} from this branch, checks that the connected channel is @iranhistooriii, and uploads the Short. No file for the day = nothing is posted. Never run it by hand while today's queue file exists and the episode is already out: it would post twice.
+Make scenario 10422865 "Shahnameh → Instagram (daily)" reads the same queue file at 19:30 and posts the same video as a Reel on iranhistoria0 through Buffer (free plan), using the description as caption (#shorts becomes #reels). Keep the description under 2200 characters.
+
+## Season 2: old Persian books (from episode 31, asked by Siamak on 2026-12-29)
+When the 30 Shahnameh stories are done, the series goes on with stories from other old Persian books (episodes.json, field `book`). Same engine, style, length and voice. Differences:
+- Read the story in the old text first (ganjoor.net has most of them; otherwise iranicaonline.org and a second source). The titles in episodes.json are working titles from memory: if the text says something else, follow the text and correct the title. Entries marked "بعد از خواندن متن انتخاب شود" need a story picked from the real text.
+- Retell in our own words. Never copy a modern edition, translation or retelling. A line of old verse may be quoted only if checked in the source.
+- Say the book and its author in the first 15 seconds and in the description. If the author or origin is uncertain (for example موش و گربه), say "منسوب به".
+- meta.json title ends with "| <نام کتاب>، داستان‌های کهن ایران #shorts" (no episode number, max 95 characters in total).
+- New world per book: own colours, clothes and setting, so the books are easy to tell apart. No religious or sexual provocation, no mocking of peoples or faiths; adult stories (هفت پیکر، ویس و رامین) stay suitable for everyone.
+- When fewer than 5 "todo" are left, add 10 more from old books, mixing the books.
