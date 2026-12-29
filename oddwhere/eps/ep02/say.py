@@ -16,7 +16,7 @@ L=[
 ('back',"And the walk in twenty twenty-five? That was the way back. The robots were taking the houses home.","And the walk in 2025? That was the way back. The robots were taking the houses home.",.3),
 ('home',"Nineteen days later, on June seventh, they stood on their original spot again.","19 days later, on June 7, they stood on their original spot again.",.45),
 ('street',"So next time you walk past an old house, check it for feet.","So next time you walk past an old house, check it for feet.",.35),
-('end',"Tomorrow: a song that ends in the year twenty-six forty.","Tomorrow: a song that ends in the year 2640.",.7)]
+('end',"Tomorrow: a song that ends in the year twenty-six forty.","Tomorrow: a song that ends in the year 2640.",1.0)]
 sr=24000;t=.10;out=[np.zeros(int(sr*t))];C=[]
 for s,sp,c,p in L:
     a,_=k.create(sp,voice='af_heart',speed=1.02,lang='en-us');a=np.asarray(a).ravel()

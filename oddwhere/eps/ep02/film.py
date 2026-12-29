@@ -235,7 +235,7 @@ elif SCN=='legs':
             else:u=(ph-.5)*2;e=sm(0,1,u);o=ST*(-.25+.5*e);l=math.sin(pi*u)
             q.put(x0+o,y,.03+.55*l,H-.52*l*1,math.radians(62))
         MARK.clear();MARK.update(a=(-.62+ST*(.25-(t%1)) if t%1<.5 else 0,-.45,.5))
-    CAM=((.35,-9.2,1.9),(0,.6,1.95),44)
+    CAM=((.35,-10.8,1.9),(0,.6,1.42),44)
 elif SCN in('turn','map'):
     gz=lambda x,y:-.04+.04*fb(x*.7,y*.7)+.9*sm(8,14,max(abs(x),abs(y-2)))*(1+.6*fb(x*.2,y*.2,3));ground(gz,-22,22,-16,34,200)
     # west, then north: home at the right, parking spot far left
@@ -276,7 +276,7 @@ elif SCN=='snail':
     def pose(t):    # seconds
         W.pose(-.55+.13*t,2.3,.03,0,t*.5,hd=pi/2);q=.05*math.sin(t*5);SN.location=(-3.9+1.75*t,-1.55,.05);SN.scale=(1.12*(1+q),1.12,1.12*(1-q*.6))
         for i,e in enumerate(EY):e.rotation_euler=(.10*math.sin(t*4+i),.14*math.sin(t*3+i*2),0)
-    CAM=((.3,-11.6,2.0),(0,1,2.6),46)
+    CAM=((.3,-13.4,2.1),(0,1,1.98),46)
 elif SCN in('digA','digB'):
     G=2.9;gz=lambda x,y:G+.04*fb(x*.8,y*.8)+1.0*sm(3.2,8,y)*(.9+.6*fb(x*.2,y*.2,3));grid(-14,14,-.55,30,220,260,gz,SNOW);hills(lambda x,y:0)
     forest([(-2.7,3.6,2.6),(2.5,4.2,2.9),(.9,6,2.4,1),(-4,8,4),(4.4,9,4)],gz)
@@ -324,7 +324,7 @@ elif SCN=='home':
         k=sm(.05,.55,t);W.pose(0,1,.03,0,0,lift=1-.80*k-.012*math.sin(min(1,max(0,(t-.55)/.2))*pi),amp=0);e=sm(.62,.80,t)
         g.inputs['Emission Strength'].default_value=1.7*e
         for i,l in enumerate(LS):l.energy=26*sm(.62+.07*i,.72+.07*i,t)
-    SKY=((.72,.42,.52),(.03,.06,.26));SUN=(1.5,(1,.62,.55),68,-55);CAM=((.2,-10.6,1.9),(0,1,2.7),46)
+    SKY=((.72,.42,.52),(.03,.06,.26));SUN=(1.5,(1,.62,.55),68,-55);CAM=((.2,-12.4,1.9),(0,1,2.25),46)
 elif SCN=='street':
     gz=lambda x,y:-.02+.04*fb(x*.7,y*.7)+.9*sm(9,24,y);ground(gz);hills(gz);forest([(-3.4,7,5),(3.4,7.5,5.4),(0,9,5.2),(-5.8,9,6),(6,9.5,6)],gz);box((60,2.0,.08),(0,-1.1,.0),RED,.03)
     for x,w,h,b,s in((-2.35,1.5,2.2,BRB,1),(2.35,1.5,2.0,BRB,1),(4.1,1.6,2.6,BRA,0),(-4.1,1.6,2.5,BRA,0)):house(x,1.3,w,1.9,h,empty(None,(0,0,0)),b,s)
@@ -332,7 +332,7 @@ elif SCN=='street':
     def pose(t):    # seconds: sits, stands up, shuffles
         k=sm(.55,.95,t)+.10*math.sin(max(0,min(1,(t-.8)/.35))*pi);M.location=(0,0,.62*k+.02);M.rotation_euler=(0,.03*math.sin(t*9)*sm(1.0,1.3,t),0)
         for q,x,y,g in R:l=max(0,math.sin((t-1.2)*9+g*pi))*.20 if t>1.2 else 0;q.put(x,y,-.62*(1-min(1,k))+l,M.location.z-.05)
-    CAM=((.25,-10.2,1.5),(0,1,2.6),46)
+    CAM=((.25,-12.2,1.6),(0,1,2.12),46)
 elif SCN=='organ':
     gz=lambda x,y:.0+.05*fb(x*.7,y*.7)+1.2*sm(4,9,abs(x))*(.8+.7*fb(x*.2,y*.2,3))+.9*sm(9,24,y);ground(gz);hills(gz);forest([(-3.7,5,4),(3.8,5.6,4.6),(-5.4,9,5),(5.4,10,5)],gz)
     ribbon([(0,-10+i*.25) for i in range(40)],.8,lambda x,y:.08)
