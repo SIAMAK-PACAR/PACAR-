@@ -155,6 +155,15 @@ Files
   story(): Ni/Nt keyed in video seconds (launch shortened, said on screen), stator held until SR 0.88 (t_free), torque ratio
   2.0 - SR/0.88, oil circulation C ~ slip (0 when locked). Oil: 900 particles on the torus loop (phi) + theta integrated per
   frame with the speed of the element they are in; only theta within 0.3 rad of the cut plane is drawn. Car scene: test track.
+- `scenes/arb_story.py`, `scenes/arb_scene.py`, `scenes/compose_arb.py`, `scenes/audio_arb.py`: 2026-12-30 anti-roll bar (SUSPENSION,
+  ice). Whole front axle: each corner = wishbone_scene's exact four-bar (imported), the right corner is the same build under a
+  parent empty with scale x = -1 about the centreline (build everything while the root is identity, then mirror; set KN via
+  matrix_basis, coilover in local coords). Bar = fixed centre tube in 2 rubber bushings + per-side arm rotating about the bar
+  axis; end angle solved exactly from the drop-link length (circle intersection in the YZ plane, solution above the arm).
+  arb_story: bump 1 full width (bar only turns), bump 2 left wheel only (twist, right wheel tugged by COUPLE), corner roll
+  2.5 deg, NO BAR 4.0 deg (example car). Real twist is only ~8 deg, invisible on a 13 mm bar: motion x2.5 (EX, said on screen),
+  bar colour follows the twist, torsion particles run along the bar and force arrows sit on the bushings (after quantise).
+  card_scale: text shows from 90 % of the land curve and the leave is 3 frames, else cards sit empty for ~0.5 s.
 - Lessons: keep step cards out of the mechanism (top card y=400 for close views, mid card when the subject is at the top);
   gauge at lo y=404 so it never covers the chips; re-render only the frames whose camera keys changed, then recompose ALL
   frames (the palette is built from sample frames); data_main_*.json files are merged in sorted order (later chunk wins); a re-render chunk that starts at the same frame
