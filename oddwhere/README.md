@@ -1,0 +1,23 @@
+# Oddwhere: short surreal 3D videos about real, strange things (English)
+Notion plan, story bank with sources, world library: https://app.notion.com/p/445f35c4ea7d8123a8d6e6d62483e0ee
+Folders: `kit/` shared tools, `eps/epNN/` one episode, `videos/epNN.mp4` + `epNN-cover.png`, `queue/YYYY-MM-DD.json` what is published that day, `episodes.json` order + status, `brand/`. A file `LIVE` exists only when publishing is connected.
+
+## Rules (from Siamak)
+- True stories only. Open and read the sources again before writing. No number without a source; if sources conflict or a page can't be read in full, leave the number out or say so on screen ("a later report said"). Old news in the past tense. Each story's cautions are written next to it in Notion: follow them.
+- No footage, photos, music or logos of others. The Pinterest pictures are mood references: take palette and feeling, never copy a scene. Every scene shows "3D illustration. Source: ..." at the top.
+- YouTube refuses money to templated channels. Every episode gets its OWN world (episodes.json `world`), its own objects, its own story shape and kind of hook. Don't reuse ep01's scene list, headline positions or ending line.
+- Free tools only. No Kling, no invideo credits. No medical promises, politics or gore.
+
+## Make an episode
+0. `bash kit/setup.sh`, then `export KOKORO=~/kokoro`.
+1. Copy `eps/ep01/*.py` to `eps/epNN/`. ep01 is the finished example.
+2. `say.py`: list of (scene, spoken text, caption text, pause). Numbers spelled out for the voice, digits in the caption. 62-80 s, 150-190 words. First line = the strange fact, said within 2 s. Last line = a real surprise. Writes vo.wav + cues.json. Then `python3 ../../kit/caps.py` (cap.json, captions.srt).
+3. `film.py PCT SAMPLES OUT.png SCENE [depth]`: Blender Cycles. Worlds are the palettes in Q plus `deco` (cacti, trees, mushrooms, arches, pines...). `WORLD=<name>` puts all scenes in one world: use ONE world per episode. Write new objects for the story in new `elif SCN==...` blocks (helpers: box, cyl, tor, lathe, tube, ring, heap, coins, truck, blob, arch). Colours: skies must be rich, not grey; one strange thing gets the accent colour. Preview at `25 8`, make a contact sheet, LOOK at it, fix, then final at `100 26 ... depth` (about 2 min per still on 2 cores; run them in the background). Moments of change = two renders of the same scene (A/B) that the compositor grows or cuts between.
+4. `comp.py s t1,t2,...` writes test frames; `comp.py v FROM TO out.mp4` renders frames. Edit `frame(t)`: one branch per scene, camera drift through `cam()`, headline in the sky, captions at y 1392. Keep y 0-150, y>1530 and the right 110 px free of text (app buttons). Zoom beyond 1.2 needs flat=1, otherwise edges tear.
+5. `mus.py`: original music + effects made in numpy. Change key, tempo and instrument per episode; move the effects to the new cuts. Needs st.json only if you keep the st[...] references.
+6. Render in two halves in parallel, join with concat `-c copy`, add sound with loudnorm I=-14 TP=-1.5. File must be H.264/AAC 1080x1920 30 fps, under 60 MB.
+7. Look at a sheet of ~25 frames of the FINISHED file: text clipped, overlapping, unreadable, torn edges, wrong numbers? Fix before queueing.
+8. Cover: one strong still, max 5 words. `meta.json`: title (max 60 characters, no hashtags), description (YouTube: 1-3 sentences, one question, the 3D/voice note, sources, 3 hashtags), caption (Instagram/Facebook, 5 hashtags).
+
+## Queue file
+`queue/YYYY-MM-DD.json` = {"video_url","cover_url","title","description","caption"}; URLs = https://raw.githubusercontent.com/SIAMAK-PACAR/PACAR-/oddwhere/oddwhere/videos/epNN.mp4 (check HTTP 200 after the push). One per day, never the same episode twice. Status in episodes.json: todo, ready, queued:DATE, published:DATE.
