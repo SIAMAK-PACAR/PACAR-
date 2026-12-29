@@ -1,0 +1,41 @@
+# PACAR POSTER style (all PACAR Shorts from 2026-12-29)
+
+Siamak chose this look (flat retro car posters he collected): bold flat colours, 2-4 hard shade steps, diagonal stripes, long flat
+shadow, big heavy type. The part is cut open in that look, and at the end the car it belongs to drives off with its sound.
+1080x1920, 30 fps, 24-30 s, no voice, seamless loop. First example: `../../shorts/2026-12-29-turbo.mp4` (these four scripts).
+
+## Story of every video
+1. 0-2 s HOOK: whole part, big question + one concrete number; a line of light slices it, the front half falls away.
+2. 2-12 s HOW IT WORKS: 3 numbered cards (max 3-4 big words + one small line), one idea each; flows/motion in bright dots; 1-3 name tags
+   with a leader line; one live counter at the bottom (rpm, km/h, bar, amps ...).
+3. 12-18 s WHAT GOES WRONG: background wipes to a dark colour, the part really behaves badly (wobble, leak, smoke, slip), with the symptom
+   a driver notices. Useful to viewers = saves and shares.
+4. 18-21 s it closes, one maintenance tip, stripe wipe, the part flies into the car and becomes a round x-ray badge where it really sits.
+5. 21-25 s THE CAR: lights on, starts, revs, tyres smoke, drives off; mountains/city/road move; question for the comments.
+6. last second: stripe wipe back to the exact first frame (loop).
+
+## Files
+- `turbo.py`  Blender (bpy, Cycles CPU, emission only, ~4 s/frame at full size on 2 cores). `mat(name, 4 tones, cut=+1/-1)` = cel material;
+  cut=+1 keeps the back half, -1 the front half, cut faces are flat red. `lathe`, wheels, flows, timeline `setf(t)`.
+  `python3 turbo.py OUT s 0.5,3,9` = stills (PCT=50 for fast tests); `python3 turbo.py OUT r 0 569` = range, skips finished frames.
+  Also writes OUT/NNNN.json with projected label points (`PTS`).
+- `car.py`    our own 80s turbo coupe (loft body, stripes by height, flares, wing, 5-spoke wheels, beams, tyre smoke, road with moving
+  dashes). It re-uses the first part of turbo.py (up to `def lathe(`). Timeline: 1.15 start, revs 2.1 and 2.95, launch 3.55, gone 5.4.
+  `body_mat(..., stripes=[(z0,z1,colour)])`, `RED` = body tones, `st` = body sections: change them for a new car.
+- `comp.py`   2D poster layer: `bands` (stripes), `longshadow`, `wipe`, `title`, `tag`, counter, smoke, `carbg` (sun + mountains), x-ray badge.
+  `TD=dir CD=dir python3 comp.py s 0,3,9 out.png` = contact sheet, `python3 comp.py r FROM TO out.mp4` = video part.
+- `audio.py`  music from ../music/pacar_music.py, part effects, engine from ENGINE_DNA/09_Scripts/synth_engine.py with a custom rpm curve that
+  matches the car timeline.
+- `fonts/`    Archivo Black (H) and Archivo Bold (B), both SIL OFL.
+
+## Rules learned
+- Every video gets its OWN colour world (background, stripes, car colour, landscape: sunset mountains, night city, coast, forest road,
+  desert, snow) and a different car body where it fits (coupe, hatchback, pickup, saloon, van, roadster). Two videos in a row must not look alike.
+- The car is our own design: never copy a real model, no badges, no brand names as if it were one. Topic videos about a real engine may
+  name the car in text only.
+- Text: y 200-1500, off the right 140 px, never on top of the part or its shadow; check at phone size. Keep the part at 60-90 % of the width.
+- Long shadow needs an empty lower right corner; the bright flows must read on it.
+- Avoid coplanar faces (z-fighting) at the cut plane; use one closed profile per housing.
+- Render frames in the background and resume; test at PCT=50 with a contact sheet first; compare first and last frame.
+- Engine sound is synthetic: say so on screen (small) and in the description.
+- Check facts with 1-3 searches; "can" instead of "will" when it depends.
