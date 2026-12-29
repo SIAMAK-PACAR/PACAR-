@@ -1,4 +1,5 @@
 # Shahnameh Shorts (Persian, code-drawn animation)
+**Read `GROWTH.md` too: it says how each episode must win views and followers, with a quality gate before queueing.**
 Folders: `kit/` shared engine, `eps/epNN/` one episode, `videos/epNN.mp4` finished files, `queue/YYYY-MM-DD.json` what to publish that day, `episodes.json` order + status, `LIVE` exists only when the YouTube channel is connected.
 
 ## Make an episode (work inside eps/epNN)
