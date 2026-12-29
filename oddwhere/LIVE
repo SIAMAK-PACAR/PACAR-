@@ -1,1 +1,4 @@
-Make scenario id: 10422733 (YouTube only, daily 18:00 Europe/Stockholm, channel @OddwhereOnEarth). Facebook and Instagram not connected yet.
+YouTube: Make scenario 10422733, daily 18:00 Europe/Stockholm, channel @OddwhereOnEarth.
+Instagram: Make scenario 10422840 (through Buffer, connection 14815595), daily 18:00, account oddw.here, Reel, AI label on.
+Facebook: not connected yet (Page "Oddwhere" exists; login of the profile that owns it is missing).
+Both scenarios read the same queue/YYYY-MM-DD.json: title+description go to YouTube, caption to Instagram (max 2200 characters). One queue file per day is enough.
