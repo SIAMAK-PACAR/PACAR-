@@ -1,4 +1,4 @@
 YouTube: Make scenario 10422733, daily 18:00 Europe/Stockholm, channel @OddwhereOnEarth.
 Instagram: Make scenario 10422840 (through Buffer, connection 14815595), daily 18:00, account oddw.here, Reel, AI label on.
-Facebook: not connected yet (Page "Oddwhere" exists; login of the profile that owns it is missing).
-Both scenarios read the same queue/YYYY-MM-DD.json: title+description go to YouTube, caption to Instagram (max 2200 characters). One queue file per day is enough.
+Facebook: Make scenario "Oddwhere → Facebook (daily)" (through Buffer, connection 14815595), daily 18:00, Page Oddwhere, Reel. Facebook reels must stay under 90 seconds.
+All three scenarios read the same queue/YYYY-MM-DD.json: title+description go to YouTube, caption to Instagram and Facebook (max 2200 characters). One queue file per day is enough.
