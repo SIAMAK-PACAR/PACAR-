@@ -1,4 +1,5 @@
 # Oddwhere: short surreal 3D videos about real, strange things (English)
+**Read `GROWTH.md` too: it says how each video must win views and followers, with a quality gate before queueing.**
 Notion plan, story bank with sources, world library: https://app.notion.com/p/445f35c4ea7d8123a8d6e6d62483e0ee
 Folders: `kit/` shared tools, `eps/epNN/` one episode, `videos/epNN.mp4` + `epNN-cover.png`, `queue/YYYY-MM-DD.json` what is published that day, `episodes.json` order + status, `brand/`. A file `LIVE` exists only when publishing is connected.
 
