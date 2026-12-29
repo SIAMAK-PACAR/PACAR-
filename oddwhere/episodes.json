@@ -11,14 +11,15 @@
   "notion_story": 16,
   "title": "The 7,500-tonne block that walked home, Shanghai",
   "world": "snow and red path",
-  "status": "todo"
+  "status": "queued:2026-12-30"
  },
  {
   "ep": "ep03",
   "notion_story": 24,
   "title": "The song that ends in 2640, Halberstadt",
   "world": "cobalt sculptures on white pebbles",
-  "status": "todo"
+  "status": "todo",
+  "note": "ep02 ends with \"Tomorrow: a song that ends in the year 2640\": make this one next and queue it for 2026-12-31"
  },
  {
   "ep": "ep04",

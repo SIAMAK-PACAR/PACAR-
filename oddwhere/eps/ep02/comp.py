@@ -118,7 +118,7 @@ def frame(t):
         else:hop(fr,'Corners? Easy.',540,370,110,NAVY,t,'c',per=.45)
         S='Yangzi Evening News, 2025'
     elif s=='snail':
-        fr=anim('snail',u*12,punch)
+        fr=anim('snail',u*10,punch)
         if t<m[1]:
             T(fr,'Speed:',540,300,80,al='c');
             if t>m[0]:T(fr,'10 m a day',540,450,140,YEL,al='c',sc=pop(m[0]))
@@ -155,7 +155,9 @@ def frame(t):
         if u>1.5:T(fr,'2640',540,440,190,YEL,al='c',sc=pop(t0+1.5))
         if u>2.5:plate(fr,'Follow Oddwhere',540,1322,60,bg=YEL,col=NAVY,sc=pop(t0+2.5))
     snow(fr,t,.55 if dark else .9)
-    T(fr,'3D illustration.'+(' Source: '+S if S else ''),70,168,30,NAVY if dark else WH,k='F')
+    src='3D illustration.'+(' Source: '+S if S else '')
+    if s in('legs','dig'):plate(fr,src,70+(font('F',30).getlength(src)+27)/2,160,30,bg=NAVY,k='F')
+    else:T(fr,src,70,168,30,NAVY if dark else WH,k='F')
     q=next((c for c in CAP if c['a']<=t<c['b']),None)
     if q and s!='walk':   # there the headline says it, and the feet must stay visible
         plate(fr,q['s'],520,1444,60,bg=WH,col=NAVY,k='F',mx=880)
