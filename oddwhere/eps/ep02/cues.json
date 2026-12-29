@@ -1,0 +1,112 @@
+{
+"cues": [
+{
+"s": "walk",
+"c": "This block of old houses got up and walked.",
+"a": 0.1,
+"b": 2.339
+},
+{
+"s": "gate",
+"c": "It's in Shanghai. Three brick and timber buildings, from the 1920s and 30s. 7,500 tonnes.",
+"a": 2.689,
+"b": 9.459,
+"m": [
+3.97,
+7.65
+]
+},
+{
+"s": "fork",
+"c": "But where was it going? That's the good part.",
+"a": 9.709,
+"b": 11.823,
+"m": [
+10.84
+]
+},
+{
+"s": "army",
+"c": "Look underneath. 432 small robots.",
+"a": 12.173,
+"b": 15.471,
+"m": [
+13.26
+]
+},
+{
+"s": "legs",
+"c": "They work in pairs, like a left foot and a right foot. One holds the weight. The other lifts, and steps forward.",
+"a": 15.721,
+"b": 21.73,
+"m": [
+18.76,
+20.11
+]
+},
+{
+"s": "turn",
+"c": "And each robot can turn all the way around. So a row of houses can take a corner.",
+"a": 22.03,
+"b": 26.79,
+"m": [
+24.79
+]
+},
+{
+"s": "snail",
+"c": "It was not a sprint. About 10 metres a day. A snail would win.",
+"a": 27.14,
+"b": 30.821,
+"m": [
+28.29,
+29.73
+]
+},
+{
+"s": "dig",
+"c": "So why move it at all? Because of what was planned below. Three floors underground, with parking, and a link between three metro lines.",
+"a": 31.221,
+"b": 39.119,
+"m": [
+32.74,
+34.82
+]
+},
+{
+"s": "out",
+"c": "So in late 2023, the houses walked about 94 metres, out of the way.",
+"a": 39.369,
+"b": 44.414
+},
+{
+"s": "back",
+"c": "And the walk in 2025? That was the way back. The robots were taking the houses home.",
+"a": 44.814,
+"b": 50.279,
+"m": [
+46.81,
+48.29
+]
+},
+{
+"s": "home",
+"c": "19 days later, on June 7, they stood on their original spot again.",
+"a": 50.579,
+"b": 54.929
+},
+{
+"s": "street",
+"c": "So next time you walk past an old house, check it for feet.",
+"a": 55.379,
+"b": 58.403
+},
+{
+"s": "end",
+"c": "Tomorrow: a song that ends in the year 2640.",
+"a": 58.753,
+"b": 61.768
+}
+],
+"dur": 62.467708333333334
+}
