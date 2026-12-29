@@ -57,3 +57,11 @@ const JM=(o={})=>Object.assign({robe:'#e6d3a0',robe2:'#f0dfb0',pat:'star',hair:'
 const IR=(i,o={})=>Object.assign({robe:['#3b5f8a','#9e3a2f','#2f7a72'][i%3],robe2:['#4870a0','#b54a3c','#3a908a'][i%3],pat:'stripe',pc:C.cream,hair:'#2a1c17',beard:i%2?'#2a1c17':null,hat:'helmet',hc:i%2?'#b9c4d6':C.gold,belt:C.gold2,trim:C.gold},o);
 /* the witch of the fourth labour: young = emerald robe, dark red hair, gold band; old:1 = hag */
 const JD=(o={})=>Object.assign(o.old?{robe:'#2b4a44',robe2:'#35584f',pat:'dot',pc:'#7be0a0',skin:'#6a6480',hair:'#cfd0da',brow:'#cfd0da',lh:60,hag:1,angry:1,belt:'#3f3a52',trim:'#7be0a0',cuff:'#3f3a52',shoe:'#3f3a52',hem:74}:{robe:'#1f8a6a',robe2:'#2aa07c',pat:'dot',pc:C.gold,hair:'#5c1a28',hat:'band',hc:C.gold,belt:C.red,hem:74,lh:110,ear:1},o);
+/* Olad, marcher lord of Mazandaran: slate-blue robe with gold stripes, dark red helmet, red beard, green cape (king of Mazandaran from the end of ep08: hat 'crown') */
+const OL=(o={})=>Object.assign({robe:'#37506b',robe2:'#456384',pat:'stripe',pc:'#e0a63a',hair:'#8a3d1c',beard:'#8a3d1c',bl:14,hat:'helmet',hc:'#8e2a3c',belt:C.gold,trim:C.gold,cape:'#5b7a3a'},o);
+/* field guard: straw-coloured tunic, green cap, moustache-free young man */
+const DB=(o={})=>Object.assign({robe:'#a58a4a',robe2:'#b89c58',pat:'stripe',pc:'#7d6530',skin:C.skin2,hair:'#2a1c17',hat:'cap',hc:'#4f8a4a',belt:RED,trim:'#4f8a4a',cuff:'#7d6530',shoe:C.brown},o);
+/* old physician: pale lilac robe, big white turban, white beard */
+const PZ=(o={})=>Object.assign({robe:'#7b7fb5',robe2:'#8d92c8',pat:'dot',pc:C.cream,hair:'#e9e4dc',beard:'#e9e4dc',brow:'#a9a29a',bl:54,hat:'turban',hc:C.white,belt:C.turq2,trim:C.cream,cuff:C.cream},o);
+/* Arzhang: burgundy demon, black mane, pale horns, green eyes, blue kilt */
+const AZ=(o={})=>Object.assign({col:'#8f2f4a',belly:'#bd5a72',face:'#8f2f4a',mane:'#1f1430',horn:'#e6dcc0',kilt:'#2f5a8a',eye:'#9be06a',brow:'#1f1430'},o);
