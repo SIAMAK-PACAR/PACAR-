@@ -1,1 +1,4 @@
 YouTube channel @IranHistooriii connected 2026-12-24 (Make connection 14810462)
+
+Since 2026-12-29 both scenarios run at 18:30 Stockholm. Every queue file needs "instagram_video_url" (make it with kit/make_ig.sh, see README).
+A green Instagram run only means Buffer took the post (due 3 minutes later, sending can take 10 minutes); the post in Buffer shows the real result.
