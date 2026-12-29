@@ -2,3 +2,7 @@ YouTube: Make scenario 10422733, daily 18:00 Europe/Stockholm, channel @Oddwhere
 Instagram: Make scenario 10422840 (through Buffer, connection 14815595), daily 18:00, account oddw.here, Reel, AI label on.
 Facebook: Make scenario "Oddwhere → Facebook (daily)" (through Buffer, connection 14815595), daily 18:00, Page Oddwhere, Reel. Facebook reels must stay under 90 seconds.
 All three scenarios read the same queue/YYYY-MM-DD.json: title+description go to YouTube, caption to Instagram and Facebook (max 2200 characters). One queue file per day is enough.
+How posting to Buffer works since 2026-12-29: the Make scenario only hands the post to Buffer (due 3 minutes later), so a green Make run does not prove it was published. Check with the on-demand scenario 10427486 "Buffer helper" (scenario_run, input query):
+query { posts(first: 10, input: {organizationId: "6b302c6409a29e5a82f96a91"}) { edges { node { id status dueAt channelId channelService externalLink text error { message rawError } } } } }
+status "sent" + externalLink = published; "error" = read rawError. Use it for reading only.
+Instagram files: H.264 level 4.0 or lower, keyframe at least every 2-3 s, at least about 1 Mbit/s, AAC 128k (Instagram rejected a level 5.0, 0.3 Mbit/s file of the Shahnameh project).
