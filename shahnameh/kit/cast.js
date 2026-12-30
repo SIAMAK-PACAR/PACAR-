@@ -65,3 +65,9 @@ const DB=(o={})=>Object.assign({robe:'#a58a4a',robe2:'#b89c58',pat:'stripe',pc:'
 const PZ=(o={})=>Object.assign({robe:'#7b7fb5',robe2:'#8d92c8',pat:'dot',pc:C.cream,hair:'#e9e4dc',beard:'#e9e4dc',brow:'#a9a29a',bl:54,hat:'turban',hc:C.white,belt:C.turq2,trim:C.cream,cuff:C.cream},o);
 /* Arzhang: burgundy demon, black mane, pale horns, green eyes, blue kilt */
 const AZ=(o={})=>Object.assign({col:'#8f2f4a',belly:'#bd5a72',face:'#8f2f4a',mane:'#1f1430',horn:'#e6dcc0',kilt:'#2f5a8a',eye:'#9be06a',brow:'#1f1430'},o);
+/* the demon DV(1) dressed as a servant (ep09): violet robe, cream cap, no beard */
+const GL=(o={})=>Object.assign({robe:'#7a5aa0',robe2:'#8f6fb8',pat:'stripe',pc:'#c9b2e4',hair:'#2f1f48',hat:'cap',hc:C.cream,belt:C.gold2,trim:C.cream,cuff:C.cream},o);
+/* court astronomer: midnight blue star robe, pale blue turban, grey beard */
+const AN=(o={})=>Object.assign({robe:'#1f2d6b',robe2:'#2b3c88',pat:'star',pc:C.cream,hair:'#b9b3ab',beard:'#b9b3ab',brow:'#8f8980',bl:44,hat:'turban',hc:'#9cc0ea',belt:C.gold,trim:C.gold},o);
+/* Tahmineh, princess of Samangan: sea-blue star robe, cream scarf, dark hair */
+const TH=(o={})=>Object.assign({robe:'#23698f',robe2:'#2f7fa8',pat:'star',pc:C.cream,hair:'#2a1720',hat:'scarf',hc:'#f3e3c4',belt:C.red,hem:76,lh:90,ear:1},o);

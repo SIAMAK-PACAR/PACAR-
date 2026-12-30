@@ -320,9 +320,47 @@ function glow(x,y,r,a=.6,c='255,196,90'){if(a<=0||r<=0)return;const q=g.createRa
 /* healing drop: golden light, never red */
 function gdrop(x,y,s,a=.7){glow(x,y,70*s,a);drop(x,y,s*1.5,'#ffcf5a')}
 /* flying eagle, body centre 0,0, facing right, about 420 wide; o: f, grip = feet stretched down, col */
-function eagle(x,y,s,t,o={}){const w=sin(t*7+(o.ph||0)),c=o.col||'#7a4a2b',c2='#a86c3a';at(x,y,[s*(o.f||1),s],o.rot||0,()=>{
+function eagle(x,y,s,t,o={}){const td=o.tired||0,w=lerp(sin(t*(o.sp||7)+(o.ph||0)),-2.05+sin(t*3+(o.ph||0))*.12,td),c=o.col||'#7a4a2b',c2='#a86c3a';at(x,y,[s*(o.f||1),s],o.rot||0,()=>{
  const wing=(d)=>{const u=-150-w*90*d;poly([[-30,-20],[-90,u*.8,-210,u-20],[-190,u+20],[-230,u+30],[-190,u+62],[-214,u+84],[-160,u+100],[-120,-10,20,24],[50,0,40,-24]],d>0?c:'#5a351f',7);for(let i=0;i<3;i++)line([[-40-i*36,-20+u*.18*(i+1)],[-90-i*34,u*.62+i*8]],OUT,4)};
  g.save();g.translate(44,0);g.scale(-.8,.92);wing(.8);g.restore();
  poly([[-70,0],[-160,-6],[-176,22],[-150,30],[-164,50],[-66,34]],c2,6);poly([[-84,-4],[-30,-50,50,-40],[104,-20,96,14],[40,60,-40,44],[-80,30,-84,-4]],c,7);for(let i=0;i<4;i++)line([[-30+i*24,4],[-20+i*24,16,-8+i*24,6]],'#e0b070',5);
  if(o.grip!==0)for(const d of[0,34])line([[-6+d,40],[0+d,70]],OUT,17),line([[-6+d,40],[0+d,70]],C.gold,8);
- wing(1);poly([[70,-34],[92,-76,136,-66],[166,-52,158,-22],[130,10,84,12],[70,-6,70,-34]],C.cream,6);poly([[152,-54],[196,-46,188,-6],[172,-22,150,-20]],C.gold,5);ci(136,-42,6,OUT,0);line([[120,-58],[148,-52]],OUT,6)})}
+ wing(1);poly([[70,-34],[92,-76,136,-66],[166,-52,158,-22],[130,10,84,12],[70,-6,70,-34]],C.cream,6);poly([[152,-54],[196,-46,188,-6],[172,-22,150,-20]],C.gold,5);if(td>.6){line([[126,-42],[136,-36,146,-42]],OUT,6);poly([[156,-24],[180,-12],[158,2]],C.red,4)}else{ci(136,-42,6,OUT,0);line([[120,-58],[148,-52]],OUT,6)}})}
+
+/* ---- added for episode 9 ---- (eagle(): tired 0..1 = wings hang, eyes shut; sp = flap speed) */
+/* roast leg of lamb, hangs from 0,0 (bone up), about 120 tall */
+function ham(x,y,s,r=0){at(x,y,s,r,()=>{line([[0,0],[0,44]],OUT,22);line([[0,0],[0,44]],C.cream,12);for(const d of[-1,1])ci(d*8,0,10,C.cream,5);poly([[-13,36],[-54,62,-44,102],[-26,134,6,130],[48,122,46,86],[40,54,13,36]],'#b8652f',6);line([[-26,82],[-24,104,-8,114]],'#e39a58',8)})}
+/* big eagle head, neck at 0,0, looks right, about 300 wide. o: open 0..1, tired, look [x,y] pupil offset, drool */
+function eagleH(t,o={}){const op=o.open||0,td=o.tired,L=o.look||[6,0];poly([[-150,150],[-170,10,-120,-90],[-70,-190,40,-190],[150,-184,170,-90],[172,-20,120,20],[90,60,110,150]],C.cream,8);
+ for(let i=0;i<6;i++)poly([[-150+i*44,150],[-140+i*44,84+(i%2)*14],[-104+i*44,150]],i%2?'#7a4a2b':'#a86c3a',6);for(let i=0;i<4;i++)poly([[-128+i*20,-70-i*32],[-176+i*18,-92-i*36],[-116+i*22,-104-i*28]],C.cream,6);
+ if(op>.05)poly([[120,-34],[190,-10+op*20],[176,30+op*50],[128,30+op*24]],'#7c2b2b',6);if(o.tongue)poly([[136,6],[180,24,176,74+sin(t*9)*8],[150,84,136,40]],'#e0506a',5);
+ poly([[112,10+op*20],[150,20+op*36,186,16+op*56],[160,52+op*56,112,44+op*24]],C.gold2,6);
+ poly([[112,-104],[200,-128,262,-60],[292,-14,268,34],[244,2,206,-6],[150,-4,112,12]],C.gold,7);el(168,-70,11,6,-.3,OUT,0);
+ if(td){line([[20,-78],[54,-58,92,-78]],OUT,10);line([[22,-116],[60,-128,96,-106]],'#7a4a2b',13)}else{ci(58,-82,37,C.white,7);ci(58+L[0],-82+L[1],o.pin?9:19,OUT,0);if(!o.pin)ci(64+L[0],-90+L[1],6,C.white,0);line(o.fear?[[14,-128],[56,-152,98,-138]]:[[10,-140],[104,-104]],OUT,17)}
+ if(o.drool)for(let i=0;i<2;i++){const u=(t*.8+i*.5)%1;drop(196,50+op*60+u*150,2*(1-u*.4))}}
+/* eagle sitting with folded wings, feet at 0,0, looks right, about 400 tall; wing 0..1 opens the wings like a strong man */
+function eagleP(x,y,s,t,o={}){const c='#7a4a2b',c2='#a86c3a',k=o.wing||0;at(x,y,[s*(o.f||1),s],0,()=>{poly([[-50,-60],[-96,40],[-50,30],[-30,48],[-10,-40]],c2,7);
+ const wing=d=>at(d*74,-240,[d,1],d*lerp(0,-2.15+sin(t*8)*.06,k),()=>poly([[-20,-20],[50,-10,48,70],[44,150,-4,216],[-14,180],[-34,190],[-34,150],[-56,150],[-50,50,-20,-20]],c,7));
+ if(k>.02){wing(-1);wing(1)}for(const d of[-28,34]){line([[d,-40],[d,-6]],OUT,28);line([[d,-40],[d,-6]],C.gold,16);for(let i=-1;i<2;i++)poly([[d+i*14-7,-10],[d+i*20,16],[d+i*14+8,-10]],C.gold,4)}
+ poly([[-70,-250],[-110,-120,-40,-30],[0,-14,48,-30],[112,-120,78,-250]],c2,8);for(let j=0;j<4;j++)for(let i=0;i<3+(j%2);i++)line([[-48+i*34-(j%2)*12,-210+j*42],[-34+i*34-(j%2)*12,-192+j*42,-20+i*34-(j%2)*12,-210+j*42]],'#e0b070',6);
+ if(k<=.02){wing(-1);wing(1)}at(0,-300,.56,o.nod||0,()=>eagleH(t,o))})}
+/* fluffy eaglet, feet at 0,0, looks right, about 190 tall */
+function eaglet(x,y,s,t,o={}){const op=o.open?Math.abs(sin(t*9+x)):0;at(x,y-(o.open?Math.abs(sin(t*6+x))*10*s:0),[s*(o.f||1),s],0,()=>{for(const d of[-16,18])line([[d,-10],[d,4],[d+16,4]],OUT,13),line([[d,-10],[d,4],[d+16,4]],C.gold,6);
+ poly([[-60,-20],[-78,-86,-40,-104],[0,-120,48,-100],[78,-70,54,-14],[0,8,-60,-20]],'#b98a5c',6);poly([[-50,-78],[-104,-60+sin(t*9)*16*(o.open?1:.2),-84,-26],[-48,-26,-34,-54]],'#7a4a2b',5);el(16,-48,26,34,0,'#e6c79c',0);
+ ci(8,-132,48,'#f1e4cc',6);for(let i=0;i<3;i++)line([[0+i*9,-178],[-8+i*12,-200]],OUT,6);for(const e of[-4,34]){ci(e,-140,11,C.white,4);ci(e+3,-139,5.5,OUT,0)}poly([[40,-134],[72,-136-op*16,82,-108-op*6],[60,-112,42,-114]],C.gold,5);if(op>.1)poly([[42,-114],[66,-104+op*10],[44,-98]],C.gold2,4)})}
+/* the flying throne of Kavus: middle at x,y; about 870 wide, 700 tall at s=1. o: r tilt, tired 0..1 (or list of 4), king = person options (null = empty), n = number of eagles tied, ham:0 = no meat, spear:0 */
+function flyer(x,y,s,t,o={}){at(x,y,s,o.r||0,()=>{const E=[[-268,-300,1],[268,-300,-1],[-292,60,1],[292,60,-1]],n=o.n==null?4:o.n,H=[[-112,-474],[112,-474],[-208,-128],[208,-128]];
+ if(o.spear!==0)for(let i=0;i<4;i++){const d=i%2?1:-1,b=i<2?[d*92,-20]:[d*96,120];line([b,H[i]],OUT,17);line([b,H[i]],C.brown,8);at(H[i][0],H[i][1],1,Math.atan2(H[i][1]-b[1],H[i][0]-b[0])+PI/2,()=>poly([[-13,6],[0,-42],[13,6]],C.grey,5));if(o.ham!==0&&(o.hams==null||i<o.hams))ham(H[i][0]-d*0,H[i][1]+10,i<2?.66:.6,sin(t*4+i)*.14)}
+ for(let i=0;i<n;i++){const e=E[i];rope([[e[2]*-105,e[1]<0?-40:110],[e[0]*.7,e[1]*.6+40],[e[0]+e[2]*10,e[1]+48]],8)}
+ at(0,190,.86,0,()=>{throne(0,0,1);if(o.king!==null)P(KK(Object.assign({x:0,y:-16,s:1.06,t,h1:[60,-240],h2:[-56,-214]},o.king)))});
+ for(let i=0;i<n;i++){const td=Array.isArray(o.tired)?o.tired[i]:o.tired||0;eagle(E[i][0],E[i][1]+td*26,.62,t,{f:E[i][2],ph:i*1.3,tired:td,sp:o.sp||9})}})}
+/* round bush, base y, about 300 wide */
+function bush(x,y,s,c='#3f8a4c',c2='#6fb35c'){at(x,y,s,0,()=>{poly([[-150,10],[-190,-60,-120,-86],[-110,-160,-40,-140],[0,-190,50,-144],[120,-160,124,-86],[190,-56,150,10]],c,7);for(let i=0;i<9;i++)line([[-120+i*29,-40-(i%3)*26],[-108+i*29,-54-(i%3)*26,-96+i*29,-40-(i%3)*26]],c2,6)})}
+/* bunch of flowers, hand at 0,0 */
+function bouquet(k=1){at(0,0,k,0,()=>{for(let i=-2;i<3;i++)line([[0,20],[i*16,-60]],OUT,13),line([[0,20],[i*16,-60]],C.green,6);for(let i=0;i<4;i++)el(-42+i*28,-46,18,9,i%2?.6:-.6,'#5fae7c',4);const Q=[[-46,-84,0],[46,-84,1],[0,-122,2],[-24,-62,1],[26,-62,0],[0,-90,0]];for(const q of Q)if(q[2]==0)rose(q[0],q[1],.62);else{for(let i=0;i<6;i++)at(q[0],q[1],1,i*PI/3,()=>el(0,-17,10,14,0,q[2]==1?'#f8ebc8':'#8fb6ee',4));ci(q[0],q[1],9,C.gold,4)}poly([[-26,6],[26,6],[16,44],[-16,44]],C.gold,5)})}
+/* astrolabe, centre x,y, radius about 90 */
+function astrolabe(x,y,s,t){at(x,y,s,0,()=>{ci(0,-104,14,null,8,C.gold2);ci(0,0,90,C.gold,8);ci(0,0,70,C.lapis2,5);for(let i=0;i<12;i++)at(0,0,1,i*PI/6,()=>line([[0,-74],[0,-86]],OUT,4));at(0,0,1,t*.7,()=>{ci(0,-22,38,null,7,C.gold);star8(0,-22,16,C.turq,3)});at(0,0,1,-t*1.1,()=>{line([[0,-76],[0,76]],OUT,14);line([[0,-76],[0,76]],C.cream,6)});ci(0,0,10,C.red,4)})}
+/* ladder from x,y straight up, h tall */
+function ladder(x,y,h,w=80){for(const d of[-1,1])line([[x+d*w/2,y],[x+d*w/2,y-h]],OUT,19),line([[x+d*w/2,y],[x+d*w/2,y-h]],C.brown,9);for(let q=30;q<h;q+=46)line([[x-w/2,y-q],[x+w/2,y-q]],OUT,17),line([[x-w/2,y-q],[x+w/2,y-q]],C.sand,8)}
+/* candle in a holder, hand at 0,0 */
+function candle(t){glow(0,-96,190,.55);rr(-11,-74,22,70,4,C.cream,5);poly([[0,-122-sin(t*9)*5],[18,-92,0,-78],[-18,-92,0,-122-sin(t*9)*5]],'#ffcf5a',5);poly([[-34,-8],[34,-8],[22,14],[-22,14]],C.gold,5)}
