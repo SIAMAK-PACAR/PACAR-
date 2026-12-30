@@ -153,7 +153,7 @@ elif SCN in('church','pig'):
     ico((.92,-.05,.75),.05,WHT,p=D,sub=3);cyl(.40,.06,(0,-2.24,3.12),INK,B,(pi/2,0,0));cyl(.30,.10,(0,-2.27,3.12),LBL,B,(pi/2,0,0))
     G=pig();G.scale=(.98,)*3
     def pose(t):    # 0..1 door opens, pig walks out
-        D.rotation_euler=(0,0,-1.95*sm(.0,.25,t));w=sm(.18,.85,t);G.location=(-.0-.35*w,1.0-2.6*w,.05+.05*abs(math.sin(w*14)));G.rotation_euler=(.05*math.sin(w*14),0,pi/2-.75*sm(.7,1,t))
+        D.rotation_euler=(0,0,-1.95*sm(.0,.25,t));w=sm(.18,.85,t);G.location=(-.0-.35*w,1.3-2.9*w,.05+.05*abs(math.sin(w*14)));G.rotation_euler=(.05*math.sin(w*14),0,pi/2-.75*sm(.7,1,t))
         if SCN=='church':D.rotation_euler=(0,0,0);G.location=(0,40,-5)
     CAM=((.6,-13.2,2.0),(-.35,1,3.3),44) if SCN=='church' else ((.35,-8.3,1.25),(-.25,0,1.75),42)
 elif SCN=='slow':

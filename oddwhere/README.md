@@ -20,5 +20,7 @@ Folders: `kit/` shared tools, `eps/epNN/` one episode, `videos/epNN.mp4` + `epNN
 7. Look at a sheet of ~25 frames of the FINISHED file: text clipped, overlapping, unreadable, torn edges, wrong numbers? Fix before queueing.
 8. Cover: one strong still, max 5 words. `meta.json`: title (max 60 characters, no hashtags), description (YouTube: 1-3 sentences, one question, the 3D/voice note, sources, 3 hashtags), caption (Instagram/Facebook, 5 hashtags).
 
+Notes from ep03: camera-only sky + 'Khronos PBR Neutral' view (end of film.py) gives rich, clean colours; `anim(..., dy=)` moves a picture down to make room for the headline; `build.sh` does step 6. About 460 frames at 66 % took 2.5 h on 2 cores.
+
 ## Queue file
 `queue/YYYY-MM-DD.json` = {"video_url","cover_url","title","description","caption"}; URLs = https://raw.githubusercontent.com/SIAMAK-PACAR/PACAR-/oddwhere/oddwhere/videos/epNN.mp4 (check HTTP 200 after the push). One per day, never the same episode twice. Status in episodes.json: todo, ready, queued:DATE, published:DATE.

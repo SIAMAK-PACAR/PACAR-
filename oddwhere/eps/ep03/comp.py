@@ -93,7 +93,7 @@ def frame(t):
     lin=lambda a,b:cl((t-a)/(b-a));pop=lambda a:back((t-a)/.28);dark=0;S='';punch=1+.05*(1-out(u/.22)) if i else 1
     Tn=lambda x,y,sz,**k:T(fr,x,540,y,sz,COB,al='c',sh=None,**k)
     if s=='hook':
-        fr=anim('hook',u*12,1.0+.03*k,dy=150);Tn('Next change:',300,96);pipes(fr,'Oct 5, 2027',540,455,150,COB,t,-.45,mx=880);S='epd, 2026'
+        fr=anim('hook',u*12,1.0+.03*k,dy=150);Tn('This song changes on',300,84);pipes(fr,'Oct 5, 2027',540,455,150,COB,t,-.45,mx=880);S='epd, 2026'
     elif s=='church':
         if t<m[0]-.1:
             fr=cam('church',cl(u/(m[0]-t0)),(-16,16),(1.02,1.09),(540,1150));Tn('Halberstadt,',310,104,sc=pop(t0+.9));T(fr,'Germany',700,415,84,COB,al='c',sh=None,sc=pop(t0+1.1))
