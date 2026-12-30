@@ -1,0 +1,107 @@
+{
+"cues": [
+{
+"s": "hook",
+"c": "The next change in this song is on October 5, 2027.",
+"a": 0.1,
+"b": 3.603
+},
+{
+"s": "church",
+"c": "An organ is playing it, in a church in Halberstadt, Germany. It started in 2001. It should end in 2640.",
+"a": 3.953,
+"b": 11.61,
+"m": [
+7.79,
+9.84
+]
+},
+{
+"s": "pig",
+"c": "And yes, the church used to be a pigsty.",
+"a": 11.96,
+"b": 14.116
+},
+{
+"s": "slow",
+"c": "The composer, John Cage, left one instruction. As slow as possible.",
+"a": 14.466,
+"b": 18.806,
+"m": [
+17.52
+]
+},
+{
+"s": "years",
+"c": "But how slow is that? They looked back. In 1361, this town finished a great cathedral organ. 639 years before the year 2000. So the song got the same. 639 years.",
+"a": 19.206,
+"b": 33.028,
+"m": [
+20.57,
+21.76,
+25.92,
+29.43,
+31.15
+]
+},
+{
+"s": "keys",
+"c": "Nobody sits there playing. Small sandbags hold the keys down.",
+"a": 33.378,
+"b": 36.96,
+"m": [
+35.05
+]
+},
+{
+"s": "crowd",
+"c": "And when one note changes, hundreds of people come to listen. It happened in August 2026.",
+"a": 37.31,
+"b": 43.357,
+"m": [
+41.2
+]
+},
+{
+"s": "air",
+"c": "But the strangest part is the beginning. The song opens with a rest. So for 17 months, all you could hear was air.",
+"a": 43.757,
+"b": 50.57,
+"m": [
+46.1,
+47.99
+]
+},
+{
+"s": "wrong",
+"c": "And they got it wrong. The silence should have lasted 28.",
+"a": 51.67,
+"b": 54.676,
+"m": [
+52.85
+]
+},
+{
+"s": "ticket",
+"c": "You can already get a ticket for the ending. It's a steel plate, it costs 2,640 euros, and you can leave it to your family.",
+"a": 55.126,
+"b": 62.996,
+"m": [
+57.49
+]
+},
+{
+"s": "wait",
+"c": "So if you don't like this part, just wait for October.",
+"a": 63.396,
+"b": 66.283
+},
+{
+"s": "end",
+"c": "Tomorrow: a clock nobody has wound since 1864.",
+"a": 66.683,
+"b": 70.282
+}
+],
+"dur": 71.18204166666666
+}
