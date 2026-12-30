@@ -39,3 +39,4 @@ shadow, big heavy type. The part is cut open in that look, and at the end the ca
 - Render frames in the background and resume; test at PCT=50 with a contact sheet first; compare first and last frame.
 - Engine sound is synthetic: say so on screen (small) and in the description.
 - Check facts with 1-3 searches; "can" instead of "will" when it depends.
+- 2026-12-30 anti-roll bar (arb.py, arb_tl.py, comp_arb.py, audio_arb.py): mint/mustard/tomato, dark navy fault; coast with sea + islands; own hot hatch (cars/hatch.py) in mustard with green/cream/tomato stripes; inline-4 synth. Lesson: a wide flat part reads best in a 3/4 diagonal view from above (pitch ~.8); a helix stripe on the bar + up/down arrows make the twist visible; keep tags out of the counter row and show them one after another.
