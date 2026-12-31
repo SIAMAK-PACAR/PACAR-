@@ -1,0 +1,195 @@
+1
+00:00:00,100 --> 00:00:01,781
+Nobody has wound this
+
+2
+00:00:01,781 --> 00:00:03,169
+clock since 1864.
+
+3
+00:00:03,169 --> 00:00:04,704
+And in 2023, it was
+
+4
+00:00:04,704 --> 00:00:05,847
+still going.
+
+5
+00:00:06,077 --> 00:00:07,556
+It lives in Dunedin, New
+
+6
+00:00:07,556 --> 00:00:09,376
+Zealand, on the 3rd floor of a
+
+7
+00:00:09,376 --> 00:00:11,316
+university physics department.
+
+8
+00:00:11,496 --> 00:00:12,315
+No battery.
+
+9
+00:00:12,315 --> 00:00:12,946
+No plug.
+
+10
+00:00:12,946 --> 00:00:14,326
+Nobody winding it.
+
+11
+00:00:14,556 --> 00:00:15,981
+So what is pushing the hands?
+
+12
+00:00:15,981 --> 00:00:16,745
+The weather.
+
+13
+00:00:17,075 --> 00:00:18,186
+Inside is a sealed
+
+14
+00:00:18,186 --> 00:00:18,908
+box of air.
+
+15
+00:00:18,908 --> 00:00:20,240
+When the day warms up,
+
+16
+00:00:20,240 --> 00:00:21,184
+the air swells.
+
+17
+00:00:21,184 --> 00:00:22,350
+When it cools down,
+
+18
+00:00:22,350 --> 00:00:23,470
+the air shrinks.
+
+19
+00:00:23,700 --> 00:00:25,077
+That push lifts a weight.
+
+20
+00:00:25,077 --> 00:00:26,302
+Then the weight sinks,
+
+21
+00:00:26,302 --> 00:00:28,003
+slowly, and drives the clock.
+
+22
+00:00:28,233 --> 00:00:29,516
+How much does it need?
+
+23
+00:00:29,516 --> 00:00:30,959
+A physics professor there
+
+24
+00:00:30,959 --> 00:00:32,349
+says a change of about 4
+
+25
+00:00:32,349 --> 00:00:33,752
+degrees Celsius a day.
+
+26
+00:00:33,982 --> 00:00:35,316
+That is roughly enough
+
+27
+00:00:35,316 --> 00:00:36,594
+energy to lift a loaf
+
+28
+00:00:36,594 --> 00:00:37,881
+of bread by 1 inch.
+
+29
+00:00:38,161 --> 00:00:40,189
+A watchmaker, Arthur Beverly,
+
+30
+00:00:40,189 --> 00:00:41,956
+built it and showed it at
+
+31
+00:00:41,956 --> 00:00:43,527
+an exhibition in 1865.
+
+32
+00:00:43,527 --> 00:00:45,675
+He left it to the university.
+
+33
+00:00:45,905 --> 00:00:47,394
+So is it perpetual motion?
+
+34
+00:00:47,394 --> 00:00:47,660
+No.
+
+35
+00:00:47,660 --> 00:00:48,458
+Take away the
+
+36
+00:00:48,458 --> 00:00:49,855
+weather, and it stops.
+
+37
+00:00:50,085 --> 00:00:51,074
+And it has stopped.
+
+38
+00:00:51,074 --> 00:00:51,970
+For cleaning, for
+
+39
+00:00:51,970 --> 00:00:53,053
+repairs, and when the
+
+40
+00:00:53,053 --> 00:00:54,351
+whole department moved.
+
+41
+00:00:54,631 --> 00:00:56,208
+But the strangest thing that
+
+42
+00:00:56,208 --> 00:00:57,627
+stops it is calm weather.
+
+43
+00:00:57,627 --> 00:00:58,679
+If the temperature
+
+44
+00:00:58,679 --> 00:00:59,783
+hardly changes, the
+
+45
+00:00:59,783 --> 00:01:01,217
+clock runs out of push.
+
+46
+00:01:01,697 --> 00:01:02,766
+Then the weather turns,
+
+47
+00:01:02,766 --> 00:01:03,827
+and it starts again.
+
+48
+00:01:04,157 --> 00:01:05,317
+Tomorrow: a computer
+
+49
+00:01:05,317 --> 00:01:06,491
+that ran on water.

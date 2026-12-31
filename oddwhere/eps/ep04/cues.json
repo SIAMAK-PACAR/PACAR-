@@ -1,0 +1,122 @@
+{
+"cues": [
+{
+"s": "hook",
+"c": "Nobody has wound this clock since 1864. And in 2023, it was still going.",
+"a": 0.1,
+"b": 5.727,
+"m": [
+3.47
+]
+},
+{
+"s": "where",
+"c": "It lives in Dunedin, New Zealand, on the 3rd floor of a university physics department.",
+"a": 6.077,
+"b": 11.196
+},
+{
+"s": "no",
+"c": "No battery. No plug. Nobody winding it.",
+"a": 11.496,
+"b": 14.206,
+"m": [
+12.3,
+13.14
+]
+},
+{
+"s": "push",
+"c": "So what is pushing the hands? The weather.",
+"a": 14.556,
+"b": 16.625,
+"m": [
+16.11
+]
+},
+{
+"s": "warm",
+"c": "Inside is a sealed box of air. When the day warms up, the air swells. When it cools down, the air shrinks.",
+"a": 17.075,
+"b": 23.35,
+"m": [
+19.34,
+21.55
+]
+},
+{
+"s": "lift",
+"c": "That push lifts a weight. Then the weight sinks, slowly, and drives the clock.",
+"a": 23.7,
+"b": 27.883,
+"m": [
+25.26
+]
+},
+{
+"s": "four",
+"c": "How much does it need? A physics professor there says a change of about 4 degrees Celsius a day.",
+"a": 28.233,
+"b": 33.632,
+"m": [
+29.79
+]
+},
+{
+"s": "loaf",
+"c": "That is roughly enough energy to lift a loaf of bread by 1 inch.",
+"a": 33.982,
+"b": 37.761
+},
+{
+"s": "man",
+"c": "A watchmaker, Arthur Beverly, built it and showed it at an exhibition in 1865. He left it to the university.",
+"a": 38.161,
+"b": 45.555,
+"m": [
+44.15
+]
+},
+{
+"s": "wheel",
+"c": "So is it perpetual motion? No. Take away the weather, and it stops.",
+"a": 45.905,
+"b": 49.735,
+"m": [
+47.62,
+48.21
+]
+},
+{
+"s": "move",
+"c": "And it has stopped. For cleaning, for repairs, and when the whole department moved.",
+"a": 50.085,
+"b": 54.231,
+"m": [
+51.34
+]
+},
+{
+"s": "calm",
+"c": "But the strangest thing that stops it is calm weather. If the temperature hardly changes, the clock runs out of push.",
+"a": 54.631,
+"b": 61.097,
+"m": [
+57.74
+]
+},
+{
+"s": "wake",
+"c": "Then the weather turns, and it starts again.",
+"a": 61.697,
+"b": 63.707
+},
+{
+"s": "end",
+"c": "Tomorrow: a computer that ran on water.",
+"a": 64.157,
+"b": 66.371
+}
+],
+"dur": 67.27075
+}
