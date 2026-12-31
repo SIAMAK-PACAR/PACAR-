@@ -71,3 +71,15 @@ const GL=(o={})=>Object.assign({robe:'#7a5aa0',robe2:'#8f6fb8',pat:'stripe',pc:'
 const AN=(o={})=>Object.assign({robe:'#1f2d6b',robe2:'#2b3c88',pat:'star',pc:C.cream,hair:'#b9b3ab',beard:'#b9b3ab',brow:'#8f8980',bl:44,hat:'turban',hc:'#9cc0ea',belt:C.gold,trim:C.gold},o);
 /* Tahmineh, princess of Samangan: sea-blue star robe, cream scarf, dark hair */
 const TH=(o={})=>Object.assign({robe:'#23698f',robe2:'#2f7fa8',pat:'star',pc:C.cream,hair:'#2a1720',hat:'scarf',hc:'#f3e3c4',belt:C.red,hem:76,lh:90,ear:1},o);
+/* king of Samangan, Tahmineh's father: olive robe, sea-blue cape, crown, grey-brown beard */
+const SG=(o={})=>Object.assign({robe:'#6f7a34',robe2:'#838f40',pat:'dot',pc:C.cream,hair:'#8a7a6a',beard:'#8a7a6a',bl:22,hat:'crown',belt:C.red,trim:C.gold,cape:'#23698f'},o);
+/* Turanian riders: pointed felt hat with fur rim */
+const TR=(i,o={})=>Object.assign({robe:['#6a4a8a','#2f6f6a','#a8542a','#4a5a8a'][i%4],robe2:['#7d5ba0','#3d857f','#bd673a','#5d6ea2'][i%4],pat:'stripe',pc:'#d9c08a',skin:C.skin2,hair:'#1f1820',beard:i%2?'#1f1820':null,hat:'fur',hc:['#c98522','#8e1f3c','#2f6f6a','#6a4a8a'][i%4],belt:C.brown2,trim:'#d9c08a',cuff:C.brown,shoe:C.brown},o);
+/* Sohrab, son of Rostam and Tahmineh: his mother's sea-blue with amber tiger stripes, no beard, wine-red headband; from ep11 on hat 'khud' in battle; band:1 = his father's bead on the arm */
+const SO=(o={})=>Object.assign({robe:'#23698f',robe2:'#2f7fa8',pat:'tiger',pc:'#e59a3a',hair:'#33191a',hat:'band',hc:'#c23a2b',belt:C.gold,trim:'#e59a3a',cuff:C.gold,cape:null},o);
+/* Sohrab's horse: dark bay with a white-gold mane (a foal of Rakhsh in later tellings, not said in the story) */
+const SOH=(o={})=>Object.assign({col:'#8a3f2c',dk:'#5f2a1f',mane:'#f0dcae',bare:0,cloth:'#23698f',ey:'calm'},o);
+/* Afrasiab, king of Turan: black-violet robe, blood-orange stars, tall dark red fur hat with gold star, long black beard */
+const AF=(o={})=>Object.assign({robe:'#2b2440',robe2:'#3b3158',pat:'star',pc:'#e2702c',skin:'#d3a27c',hair:'#120d1c',beard:'#120d1c',bl:40,hat:'fur',hc:'#7d1f2a',belt:'#e2702c',trim:'#e2702c',cuff:'#e2702c',cape:'#7d1f2a',angry:1},o);
+/* Gordafarid, warrior of the White Fortress: steel-blue mail, red cape; long dark hair under the helmet (hat 'khud' + face hidden at first, hat null = revealed) */
+const GF=(o={})=>Object.assign({robe:'#4f6b86',robe2:'#8fa3ba',pat:'dot',pc:C.cream,hair:'#2a1720',hat:null,belt:C.gold,trim:C.gold,cuff:C.gold,cape:'#c23a2b',hem:70,lh:110,ear:1},o);
