@@ -11,7 +11,7 @@ Folders: `kit/` shared engine, `eps/epNN/` one episode, `videos/epNN.mp4` finish
 5. `audio.py`: start from ep01's; keep the instruments and mixer, change mood per line and the sound cues. Writes build/mix.wav (-14 LUFS, voice clearly on top).
 6. `still.py` (or `scene_still.py 3:1.2,4`) at 3+ times per scene and LOOK: nothing clipped, no overlaps, faces visible, hands not over faces, text joined and correct. Fix.
 7. `render.py` -> videos/epNN.mp4 under 4.7 MB. Look at 12 frames of the finished file.
-8. `meta.json`: title (max 95 chars, ends with "| داستان‌های شاهنامه، قسمت N #shorts"), description. No < or >.
+8. `meta.json`: title (max 95 chars, ends with "| داستان‌های شاهنامه، قسمت N #shorts"), description. No < or >. From ep10 on the title ending is the one under "Tests" in GROWTH.md.
 ## Style
 Flat 2D, thick dark outlines, Persian arches, lapis/turquoise/gold. Every scene has its own action, not just people standing. Violence stays symbolic: no blood, no gore. Original designs only. Music is always our own.
 ## Publishing
