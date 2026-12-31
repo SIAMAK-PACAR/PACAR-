@@ -22,5 +22,7 @@ Folders: `kit/` shared tools, `eps/epNN/` one episode, `videos/epNN.mp4` + `epNN
 
 Notes from ep03: camera-only sky + 'Khronos PBR Neutral' view (end of film.py) gives rich, clean colours; `anim(..., dy=)` moves a picture down to make room for the headline; `build.sh` does step 6. About 460 frames at 66 % took 2.5 h on 2 cores.
 
+Notes from ep04: `prev.sh "scene:frames:3,20 ..."` gives quick low-res looks (22 %, seconds per frame); test the whole layout with those before the finals. 714 frames at 66 %, 8-10 samples took 3.5 h on 2 cores (about 33 s per frame per core). Never call a scene variable `L`, `N`, `w` or `r` in a `pose()`: the light code at the end of film.py overwrites them. Look at every frame of fast moves (objects cutting through each other).
+
 ## Queue file
 `queue/YYYY-MM-DD.json` = {"video_url","cover_url","title","description","caption"}; URLs = https://raw.githubusercontent.com/SIAMAK-PACAR/PACAR-/oddwhere/oddwhere/videos/epNN.mp4 (check HTTP 200 after the push). One per day, never the same episode twice. Status in episodes.json: todo, ready, queued:DATE, published:DATE.

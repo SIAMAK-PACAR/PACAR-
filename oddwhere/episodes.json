@@ -26,7 +26,7 @@
   "notion_story": 17,
   "title": "The clock nobody has wound since 1864, New Zealand",
   "world": "yellow arches and clouds",
-  "status": "todo",
+  "status": "queued:2027-01-01",
   "note": "ep03 ends with \"Tomorrow: a clock nobody has wound since 1864\": make this one next and queue it for 2027-01-01. ep03 already shows a round clock and a red key, so use other pictures."
  },
  {
@@ -34,7 +34,8 @@
   "notion_story": 18,
   "title": "The computer that ran on water",
   "world": "coral doorway in teal water",
-  "status": "todo"
+  "status": "todo",
+  "note": "ep04 ends with \"Tomorrow: a computer that ran on water\": make this one next and queue it for 2027-01-02. ep04 already teases a yellow screen full of water with a pink fish, so use other pictures."
  },
  {
   "ep": "ep06",

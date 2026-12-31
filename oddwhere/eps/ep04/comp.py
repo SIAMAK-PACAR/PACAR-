@@ -103,7 +103,7 @@ def frame(t):
         if sc>.02:T(fr,x,540,y,sz,col,al='c',sh=PLUM,sc=sc)
     if s=='hook':
         fr=seq('hook',u*12,z=1.04+.05*k,c=C0,loop=1,dy=70)
-        if t<m[0]-.1:Tn('Nobody winds it',285,92);puffs(fr,'since 1864',540,455,160,SUNY,t,-.5)
+        if t<m[0]-.1:Tn('Nobody winds it',285,92);puffs(fr,'since 1864',540,455,160,SUNY,t,-1)
         else:Tn('still going in',290,88);puffs(fr,'2023',540,478,210,CREAM,t,m[0]+.1)
         S='1News, 2023'
     elif s=='where':
@@ -121,7 +121,7 @@ def frame(t):
     elif s=='warm':
         w=ST['warm'];fr=seq('warm',interp(u,[(0,3),(m[0]-w,12),(m[0]-w+1.9,27),(m[1]-w,34),(m[1]-w+1.9,68),(t1-w,76)]),z=pu*1.04,c=C0,dy=70)
         if t<m[0]-.05:Tn('A sealed box of air',330,96)
-        elif t<m[1]-.05:Tn('Warm day:',300,84);puffs(fr,'it swells',540,450,160,SUNY,t,m[0]+.9)
+        elif t<m[1]-.05:Tn('Warm day:',300,84);puffs(fr,'it swells',540,470,155,SUNY,t,m[0]+.9)
         else:Tn('Cool night:',300,84);puffs(fr,'it shrinks',540,430,110,CREAM,t,m[1]+.9)
         S='Atlas Obscura'
     elif s=='lift':
@@ -155,8 +155,9 @@ def frame(t):
         S='Atlas Obscura, Wikipedia'
     elif s=='calm':
         fr=seq('calm',u*11,z=1.03+.05*k,c=C0,dy=80)
-        if t<m[0]-.05:puffs(fr,'Calm weather',540,340,130,CREAM,t,t0+2.0);Tn('stops it too',460,84,sc=pop(t0+2.6))
-        else:Tn('No change,',310,92);puffs(fr,'no push',540,460,165,SUNY,t,m[0]+1.9,br=0)
+        if t<t0+1.9:Tn('The strangest one:',360,96)
+        elif t<m[0]-.05:puffs(fr,'Calm weather',540,340,130,CREAM,t,t0+2.0);Tn('stops it too',460,84,sc=pop(t0+2.6))
+        else:Tn('No change,',290,92);puffs(fr,'no push',540,440,150,SUNY,t,m[0]+1.9,br=0)
         S='Atlas Obscura, Wikipedia'
     elif s=='wake':
         fr=seq('wake',u*12.3,z=1.08,c=C0,dy=80);puffs(fr,'It starts again',540,390,120,SUNY,t,t0+1.0,slow=.7);S='Wikipedia'

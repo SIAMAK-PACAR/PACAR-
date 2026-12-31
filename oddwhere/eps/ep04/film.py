@@ -173,7 +173,7 @@ elif SCN=='no':
     e=empty(None,(1.62,.8,.46));box((.95,.85,.12),(0,0,.72),MAG,.05,e);box((.95,.12,1.25),(0,.38,1.35),TEALL,.05,e);[box((.11,.11,.70),(a*.38,b*.32,.35),TEALL,.02,e) for a in(-1,1) for b in(-1,1)];OB.append(e)
     def pose(t):     # seconds in the scene: battery drops at .45, plug at 1.3, the chair stays empty and wobbles
         for e,t0 in((OB[0],.42),(OB[1],1.22)):
-            u=max(0,t-t0);e.location.z=.46+(1.4*u-9*u*u);e.rotation_euler=(0,.6*u,0);e.scale=(1,)*3
+            u=max(0,t-t0);e.location.z=.46+(1.4*u-9*u*u);e.rotation_euler=(0,(.6 if t0<1 else .02)*u,0);e.scale=(1,)*3
             if e.location.z<-3.2:e.location.z=-3.2
         OB[2].rotation_euler=(0,.07*math.sin((t-1.9)*14)*math.exp(-(t-1.9)*2.2) if t>1.9 else 0,0);drift(t)
     CAM=((.2,-11.6,2.5),(0,1,1.95),45)
