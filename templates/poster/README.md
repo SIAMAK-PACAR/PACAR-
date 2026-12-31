@@ -1,5 +1,7 @@
 # PACAR POSTER style (all PACAR Shorts from 2026-12-29)
 
+**Read `GROWTH.md` in this folder before choosing the topic, title and first frame. Siamak asked for it on 2026-12-31; its title rules replace the "What Does ... Do?" habit.** Where meta.json is mentioned there, save it as `shorts/meta/<target date>.json`.
+
 Siamak chose this look (flat retro car posters he collected): bold flat colours, 2-4 hard shade steps, diagonal stripes, long flat
 shadow, big heavy type. The part is cut open in that look, and at the end the car it belongs to drives off with its sound.
 1080x1920, 30 fps, 24-30 s, no voice, seamless loop. First example: `../../shorts/2026-12-29-turbo.mp4` (these four scripts).
