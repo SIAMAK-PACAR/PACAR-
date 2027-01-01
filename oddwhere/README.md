@@ -24,5 +24,7 @@ Notes from ep03: camera-only sky + 'Khronos PBR Neutral' view (end of film.py) g
 
 Notes from ep04: `prev.sh "scene:frames:3,20 ..."` gives quick low-res looks (22 %, seconds per frame); test the whole layout with those before the finals. 714 frames at 66 %, 8-10 samples took 3.5 h on 2 cores (about 33 s per frame per core). Never call a scene variable `L`, `N`, `w` or `r` in a `pose()`: the light code at the end of film.py overwrites them. Look at every frame of fast moves (objects cutting through each other).
 
+Notes from ep05: every scene is its own function (`sc_name()`), so names can no longer clash with the light code; `pose(t)` runs in real seconds and reads the spoken moments from cues.json, so pictures follow the voice without extra timing in comp.py. `lay.py t1,t2,...` renders only the needed frames in low quality and composes them: check the full layout with it before the finals. 5 samples look the same as 9 and are 30 % faster. 754 frames took 3 h on 2 cores. `kit/caps.py` now keeps captions in step with each spoken sentence.
+
 ## Queue file
 `queue/YYYY-MM-DD.json` = {"video_url","cover_url","title","description","caption"}; URLs = https://raw.githubusercontent.com/SIAMAK-PACAR/PACAR-/oddwhere/oddwhere/videos/epNN.mp4 (check HTTP 200 after the push). One per day, never the same episode twice. Status in episodes.json: todo, ready, queued:DATE, published:DATE.
