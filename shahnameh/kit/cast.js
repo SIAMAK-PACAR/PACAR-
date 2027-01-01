@@ -83,3 +83,11 @@ const SOH=(o={})=>Object.assign({col:'#8a3f2c',dk:'#5f2a1f',mane:'#f0dcae',bare:
 const AF=(o={})=>Object.assign({robe:'#2b2440',robe2:'#3b3158',pat:'star',pc:'#e2702c',skin:'#d3a27c',hair:'#120d1c',beard:'#120d1c',bl:40,hat:'fur',hc:'#7d1f2a',belt:'#e2702c',trim:'#e2702c',cuff:'#e2702c',cape:'#7d1f2a',angry:1},o);
 /* Gordafarid, warrior of the White Fortress: steel-blue mail, red cape; long dark hair under the helmet (hat 'khud' + face hidden at first, hat null = revealed) */
 const GF=(o={})=>Object.assign({robe:'#4f6b86',robe2:'#8fa3ba',pat:'dot',pc:C.cream,hair:'#2a1720',hat:null,belt:C.gold,trim:C.gold,cuff:C.gold,cape:'#c23a2b',hem:70,lh:110,ear:1},o);
+/* Gordafarid in disguise: helmet and mail over the face, no hair visible; her horse: cream, grey mane, red cloth */
+const GFK=(o={})=>GF(Object.assign({hat:'khud',hair:null,brow:'#2a1720',veil:1,ear:0,lh:0},o));
+const GFH=(o={})=>Object.assign({col:'#e9e2d6',dk:'#b9b0a2',mane:'#8a8f9c',cloth:'#c23a2b',bare:0,ey:'angry'},o);
+/* Hojir, guard of the White Fortress: rust-orange robe, gold helmet, short black beard, green cape; brown horse */
+const HJ=(o={})=>Object.assign({robe:'#b5523a',robe2:'#c8654a',pat:'star',hair:'#1f1820',beard:'#1f1820',bl:-4,hat:'helmet',hc:C.gold,belt:C.turq2,trim:C.gold,cape:'#3f7a4c'},o);
+const HJH=(o={})=>Object.assign({col:'#8a5230',dk:'#5f3820',mane:'#2a1c17',cloth:'#3f7a4c',bare:0,ey:'angry'},o);
+/* Gozhdaham, old commander of the fortress, father of Gordafarid: slate robe, steel helmet, long white beard */
+const GZ=(o={})=>Object.assign({robe:'#566b7d',robe2:'#697f92',pat:'stripe',pc:C.cream,hair:'#e9e4dc',beard:'#e9e4dc',brow:'#a9a29a',bl:48,hat:'helmet',hc:'#b9c4d6',belt:C.red,trim:C.gold,cape:'#7a3040'},o);
