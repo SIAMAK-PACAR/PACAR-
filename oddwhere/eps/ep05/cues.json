@@ -1,0 +1,114 @@
+{
+"cues": [
+{
+"s": "hook",
+"c": "When this computer leaked, pink water ran down the stairs.",
+"a": 0.1,
+"b": 2.97
+},
+{
+"s": "what",
+"c": "It was a wall of clear tanks, pipes and valves, about 2 metres tall.",
+"a": 3.37,
+"b": 7.001
+},
+{
+"s": "money",
+"c": "And every drop of water stood for money.",
+"a": 7.301,
+"b": 9.269
+},
+{
+"s": "flow",
+"c": "It fell from the top. Some drained off as taxes. Some as savings. Then a pump sent it back up.",
+"a": 9.669,
+"b": 15.153,
+"m": [
+10.96,
+12.65,
+13.92
+]
+},
+{
+"s": "valve",
+"c": "Want to raise taxes? Turn a valve, and watch a whole country change.",
+"a": 15.503,
+"b": 19.168,
+"m": [
+16.97
+]
+},
+{
+"s": "garage",
+"c": "Bill Phillips, from New Zealand, built the first one in a London garage. In 1949. He had studied sociology.",
+"a": 19.567,
+"b": 26.637,
+"m": [
+23.57,
+25.24
+]
+},
+{
+"s": "plane",
+"c": "The pump came out of an old bomber.",
+"a": 26.987,
+"b": 28.547
+},
+{
+"s": "clog",
+"c": "He was used to making do. As a prisoner of war, he had built a tiny radio and hidden it in a wooden shoe.",
+"a": 28.947,
+"b": 34.789,
+"m": [
+30.6
+]
+},
+{
+"s": "laugh",
+"c": "When he showed his machine to the professors, some came mainly to laugh. Nobody laughed.",
+"a": 35.189,
+"b": 39.847,
+"m": [
+38.91
+]
+},
+{
+"s": "many",
+"c": "About 14 were built. Harvard got one.",
+"a": 40.297,
+"b": 42.736,
+"m": [
+41.72
+]
+},
+{
+"s": "game",
+"c": "In class, it became a game. One student ran the taxes. One ran the bank. Same goal, but no planning together. One account says it always ended in disaster.",
+"a": 43.136,
+"b": 53.05,
+"m": [
+44.95,
+46.79,
+48.08,
+50.55
+]
+},
+{
+"s": "cam",
+"c": "A machine in Cambridge has been restored. And the pump that lifts its water? It came from a bomber too.",
+"a": 53.55,
+"b": 59.301,
+"m": [
+56.15,
+57.99
+]
+},
+{
+"s": "end",
+"c": "Tomorrow: a city that sent time through pipes.",
+"a": 59.701,
+"b": 62.169
+}
+],
+"dur": 63.06883333333333
+}
