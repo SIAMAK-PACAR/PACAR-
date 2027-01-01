@@ -386,7 +386,7 @@ def sc_end():
     def pose(t):
         sea(t)
         for e,mh,hh,x,y,h,d in CK:
-            u=((t+.9-d)/2.0)%1;q=sm(0,.18,u)*(1-sm(.9,1,u));e.location=(x+.35*math.sin(d*7+u*5)*u,y-.5-1.1*u,h+2.1*u*u+.15*math.sin(u*6));e.scale=(max(1e-3,q*.95),)*3;e.rotation_euler=(0,.25*math.sin(u*7+d),0);mh.rotation_euler=(0,(t+d)*6,0);hh.rotation_euler=(0,(t+d)*.5+2,0)
+            u=((t+.9-d)/2.0)%1;q=sm(0,.18,u)*(1-sm(.9,1,u));e.location=(x+.35*math.sin(d*7+u*5)*u,y-.5-1.1*u,h+1.35*u*u+.15*math.sin(u*6));e.scale=(max(1e-3,q*.95),)*3;e.rotation_euler=(0,.25*math.sin(u*7+d),0);mh.rotation_euler=(0,(t+d)*6,0);hh.rotation_euler=(0,(t+d)*.5+2,0)
     return pose
 pose=globals()['sc_'+('hook' if SCN=='cover' else SCN)]()
 if CAMS[0]:CAM=CAMS[0]
