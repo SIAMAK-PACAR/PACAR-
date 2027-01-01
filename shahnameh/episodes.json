@@ -44,12 +44,12 @@
   {
    "n": 9,
    "story": "پرواز کیکاووس به آسمان",
-   "status": "queued:2027-01-01"
+   "status": "published:2027-01-01"
   },
   {
    "n": 10,
    "story": "رستم و تهمینه",
-   "status": "ready"
+   "status": "queued:2027-01-02"
   },
   {
    "n": 11,
