@@ -1,0 +1,199 @@
+1
+00:00:00,100 --> 00:00:01,530
+One morning, just before
+
+2
+00:00:01,530 --> 00:00:02,740
+eleven, thousands of
+
+3
+00:00:02,740 --> 00:00:04,170
+clocks in Paris stopped.
+
+4
+00:00:04,170 --> 00:00:05,038
+All at once.
+
+5
+00:00:05,268 --> 00:00:06,187
+The clocks weren't
+
+6
+00:00:06,187 --> 00:00:06,830
+the problem.
+
+7
+00:00:06,830 --> 00:00:07,874
+In Paris, time came
+
+8
+00:00:07,874 --> 00:00:08,840
+through a pipe.
+
+9
+00:00:09,120 --> 00:00:10,370
+Once a minute, a central
+
+10
+00:00:10,370 --> 00:00:11,764
+station sent a long puff of
+
+11
+00:00:11,764 --> 00:00:13,086
+air through the sewers.
+
+12
+00:00:13,316 --> 00:00:14,784
+Inside each clock, the puff
+
+13
+00:00:14,784 --> 00:00:16,050
+filled a small bellows.
+
+14
+00:00:16,050 --> 00:00:17,205
+The bellows pushed a
+
+15
+00:00:17,205 --> 00:00:18,360
+wheel with 60 teeth.
+
+16
+00:00:18,360 --> 00:00:19,230
+One puff.
+
+17
+00:00:19,230 --> 00:00:20,110
+One tooth.
+
+18
+00:00:20,110 --> 00:00:20,819
+One minute.
+
+19
+00:00:21,099 --> 00:00:22,690
+It opened in March 1880,
+
+20
+00:00:22,690 --> 00:00:24,281
+with clocks on lampposts
+
+21
+00:00:24,281 --> 00:00:26,176
+along the grand boulevards.
+
+22
+00:00:26,406 --> 00:00:28,106
+Soon you could rent time at
+
+23
+00:00:28,106 --> 00:00:29,630
+home, like water or gas.
+
+24
+00:00:29,630 --> 00:00:30,829
+5 centimes a day for
+
+25
+00:00:30,829 --> 00:00:31,810
+the first clock.
+
+26
+00:00:31,810 --> 00:00:32,947
+Less for the next one.
+
+27
+00:00:33,177 --> 00:00:35,750
+One hotel took 148.
+
+28
+00:00:35,750 --> 00:00:37,056
+And paid as much for time
+
+29
+00:00:37,056 --> 00:00:38,241
+as it did for water.
+
+30
+00:00:38,571 --> 00:00:40,500
+But air needs time to travel.
+
+31
+00:00:40,500 --> 00:00:42,308
+So near the station, clocks
+
+32
+00:00:42,308 --> 00:00:43,680
+ran 2 seconds early.
+
+33
+00:00:43,680 --> 00:00:45,440
+Far away, 2 seconds late.
+
+34
+00:00:45,720 --> 00:00:47,395
+At its peak, the network
+
+35
+00:00:47,395 --> 00:00:49,126
+had about 7,800 clocks.
+
+36
+00:00:49,456 --> 00:00:51,700
+Then came January 1910.
+
+37
+00:00:51,700 --> 00:00:53,029
+The river Seine rose, and
+
+38
+00:00:53,029 --> 00:00:54,210
+flooded the air plant.
+
+39
+00:00:54,210 --> 00:00:54,910
+No air.
+
+40
+00:00:54,910 --> 00:00:55,718
+No minutes.
+
+41
+00:00:56,098 --> 00:00:57,480
+They got it going again.
+
+42
+00:00:57,480 --> 00:00:58,980
+But clocks were learning to
+
+43
+00:00:58,980 --> 00:01:00,170
+keep good time alone.
+
+44
+00:01:00,170 --> 00:01:02,630
+In 1927, the service ended.
+
+45
+00:01:02,960 --> 00:01:04,550
+The air kept flowing, though.
+
+46
+00:01:04,550 --> 00:01:06,100
+It had also pumped beer.
+
+47
+00:01:06,100 --> 00:01:07,850
+And helped make ice cream.
+
+48
+00:01:07,850 --> 00:01:10,012
+It only stopped in 1994.
+
+49
+00:01:10,392 --> 00:01:11,749
+Tomorrow: a battery that is
+
+50
+00:01:11,749 --> 00:01:12,946
+full when it's empty.

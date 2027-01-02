@@ -1,0 +1,120 @@
+{
+"cues": [
+{
+"s": "hook",
+"c": "One morning, just before eleven, thousands of clocks in Paris stopped. All at once.",
+"a": 0.1,
+"b": 4.918,
+"m": [
+4.21
+]
+},
+{
+"s": "pipe",
+"c": "The clocks weren't the problem. In Paris, time came through a pipe.",
+"a": 5.268,
+"b": 8.72,
+"m": [
+6.87
+]
+},
+{
+"s": "puff",
+"c": "Once a minute, a central station sent a long puff of air through the sewers.",
+"a": 9.12,
+"b": 12.966
+},
+{
+"s": "tick",
+"c": "Inside each clock, the puff filled a small bellows. The bellows pushed a wheel with 60 teeth. One puff. One tooth. One minute.",
+"a": 13.316,
+"b": 20.699,
+"m": [
+16.09,
+18.4,
+19.27,
+20.15
+]
+},
+{
+"s": "street",
+"c": "It opened in March 1880, with clocks on lampposts along the grand boulevards.",
+"a": 21.099,
+"b": 26.056
+},
+{
+"s": "tap",
+"c": "Soon you could rent time at home, like water or gas. 5 centimes a day for the first clock. Less for the next one.",
+"a": 26.406,
+"b": 32.827,
+"m": [
+29.67,
+31.85
+]
+},
+{
+"s": "hotel",
+"c": "One hotel took 148. And paid as much for time as it did for water.",
+"a": 33.177,
+"b": 38.121,
+"m": [
+35.79
+]
+},
+{
+"s": "late",
+"c": "But air needs time to travel. So near the station, clocks ran 2 seconds early. Far away, 2 seconds late.",
+"a": 38.571,
+"b": 45.32,
+"m": [
+40.54,
+43.72
+]
+},
+{
+"s": "grow",
+"c": "At its peak, the network had about 7,800 clocks.",
+"a": 45.72,
+"b": 49.006
+},
+{
+"s": "flood",
+"c": "Then came January 1910. The river Seine rose, and flooded the air plant. No air. No minutes.",
+"a": 49.456,
+"b": 55.598,
+"m": [
+51.74,
+54.25,
+54.95
+]
+},
+{
+"s": "alone",
+"c": "They got it going again. But clocks were learning to keep good time alone. In 1927, the service ended.",
+"a": 56.098,
+"b": 62.51,
+"m": [
+57.52,
+60.21
+]
+},
+{
+"s": "beer",
+"c": "The air kept flowing, though. It had also pumped beer. And helped make ice cream. It only stopped in 1994.",
+"a": 62.96,
+"b": 69.892,
+"m": [
+64.59,
+66.14,
+67.89
+]
+},
+{
+"s": "end",
+"c": "Tomorrow: a battery that is full when it's empty.",
+"a": 70.392,
+"b": 72.826
+}
+],
+"dur": 73.726125
+}
