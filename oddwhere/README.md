@@ -26,5 +26,7 @@ Notes from ep04: `prev.sh "scene:frames:3,20 ..."` gives quick low-res looks (22
 
 Notes from ep05: every scene is its own function (`sc_name()`), so names can no longer clash with the light code; `pose(t)` runs in real seconds and reads the spoken moments from cues.json, so pictures follow the voice without extra timing in comp.py. `lay.py t1,t2,...` renders only the needed frames in low quality and composes them: check the full layout with it before the finals. 5 samples look the same as 9 and are 30 % faster. 754 frames took 3 h on 2 cores. `kit/caps.py` now keeps captions in step with each spoken sentence.
 
+Notes from ep06: `DQ=BALANCED DP=FAST` (faster denoiser, looks the same) brings a frame at 66 % to about 20 s per core: 904 frames in 2.4 h on 2 cores. `INC=5 python3 film.py 17 4 tt/x scene N` gives a quick motion sheet of a whole scene: look for stretches where nothing moves. Composing 74 s takes about 8 min: start build.sh in the background. `Sweep` in film.py is a ribbed body or pipe along any path that can bulge and change colour. `anim(dy=)` now repeats the sky at the top instead of mirroring it. Sources gave 10:50 and 10:53 for the 1910 stop, so the video says "just before eleven".
+
 ## Queue file
 `queue/YYYY-MM-DD.json` = {"video_url","cover_url","title","description","caption"}; URLs = https://raw.githubusercontent.com/SIAMAK-PACAR/PACAR-/oddwhere/oddwhere/videos/epNN.mp4 (check HTTP 200 after the push). One per day, never the same episode twice. Status in episodes.json: todo, ready, queued:DATE, published:DATE.

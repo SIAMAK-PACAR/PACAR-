@@ -42,7 +42,7 @@
   "notion_story": 20,
   "title": "The city that pumped time through pipes, Paris",
   "world": "pink desert, periwinkle cacti",
-  "status": "todo",
+  "status": "queued:2027-01-03",
   "note": "ep05 ends with \"Tomorrow: a city that sent time through pipes\": make this one next and queue it for 2027-01-03. ep05 already teases coral pipes blowing out round clocks on teal water, so use other pictures. Needs a second source."
  },
  {
@@ -50,7 +50,8 @@
   "notion_story": 22,
   "title": "The empty battery on the sea floor",
   "world": "pastel coral lagoon",
-  "status": "todo"
+  "status": "todo",
+  "note": "ep06 ends with \"Tomorrow: a battery that is full when it's empty\": make this one next and queue it for 2027-01-04. ep06 already teases a glass battery draining lime liquid in a pink desert, so use other pictures. Check whether the sphere off California was really installed."
  },
  {
   "ep": "ep08",

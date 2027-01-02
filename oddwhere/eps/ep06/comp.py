@@ -93,7 +93,9 @@ def anim(n,i,z=1.0,c=(540,1050),loop=0,dy=0):
         a=cv2.resize(cv2.imread(FIN+f'/{n}/{i:03d}.png')[...,::-1],(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);IM[k]=np.clip(a+.5*(a-cv2.GaussianBlur(a,(0,0),2.2)),0,255)
         if len(IM)>12:IM.pop(next(iter(IM)))
     if z==1 and not dy:return IM[k].copy()
-    M=np.float32([[z,0,c[0]*(1-z)],[0,z,c[1]*(1-z)+dy]]);return cv2.warpAffine(IM[k],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    M=np.float32([[z,0,c[0]*(1-z)],[0,z,c[1]*(1-z)+dy]]);o=cv2.warpAffine(IM[k],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);h=int(max(0,dy))
+    if h:q=np.clip((h+24-np.arange(h+24))/24,0,1)[:,None,None];o[:h+24]=o[:h+24]*(1-q)+o[:h+24].mean(1,keepdims=True)*q     # the added strip of sky: no vertical streaks
+    return o
 d=json.load(open('cues.json'));DUR=d['dur'];CAP=json.load(open('cap.json'));Q={c['s']:c for c in d['cues']};ORD=[c['s'] for c in d['cues']]
 ST={s:(0 if i==0 else Q[s]['a']-.13) for i,s in enumerate(ORD)}
 def seq(n,x,**k):
