@@ -53,3 +53,7 @@ Open the channel's public Shorts page and note views per video in `growth.json` 
 Audience: Persian speakers everywhere, many of them young people who grew up outside Iran. Start inside the action ("یه پدر داره با پسرش می‌جنگه و خبر نداره"), never with who Ferdowsi was. Say names slowly and show them once in writing. End on the open question that tomorrow's episode answers.
 From episode 8 on, add one short English sentence about the story at the end of the description plus #persianmythology, so people who don't read Persian can find it. First test to run when there are 7 days of numbers: small English subtitles under the Persian ones in half of the episodes, if they fit without crowding.
 Every episode must make sense to someone who has seen no other: say in one short line who the hero is and what is at stake.
+
+## Long videos (16:9, one a week)
+- 2027-01-02: first one built, eps/long01 (Rostam, 9:07). Do not publish before Siamak says yes. Reuse its tools for the next: eps/long01/README.md.
+- Views read 2027-01-02: ep5 Rostam & Rakhsh 210, ep4 birth of Rostam 177, ep1 24, ep2 16, ep3 10, ep6 10, ep7 9, ep8 4, ep9 1; 7 subscribers. Rostam's own story does best: use his name or picture in titles and covers.
